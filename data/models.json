@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-12T11:32:07+00:00",
+ "fetchedAt": "2026-12-12T11:43:50+00:00",
  "source": "https://artificialanalysis.ai/",
  "models": [
   {
@@ -16,11 +16,7 @@
    "intelligence": 63,
    "scores": {
     "intelligence": 63,
-    "engineering": 67,
-    "finance": 60,
-    "legal": 59,
-    "strategy": 63,
-    "economics": 62
+    "engineering": 67
    },
    "cost": 18.53,
    "costTotal": 15263.63,
@@ -44,11 +40,7 @@
    "intelligence": 64,
    "scores": {
     "intelligence": 64,
-    "engineering": 68,
-    "finance": 61,
-    "legal": 58,
-    "strategy": 63,
-    "economics": 62
+    "engineering": 68
    },
    "cost": 6.13,
    "costTotal": 5799.8,
@@ -72,11 +64,7 @@
    "intelligence": 30,
    "scores": {
     "intelligence": 30,
-    "engineering": 37,
-    "finance": 45,
-    "legal": 43,
-    "strategy": 51,
-    "economics": 39
+    "engineering": 37
    },
    "cost": null,
    "costTotal": null,
@@ -100,11 +88,7 @@
    "intelligence": 62,
    "scores": {
     "intelligence": 62,
-    "engineering": 66,
-    "finance": 60,
-    "legal": 58,
-    "strategy": 63,
-    "economics": 61
+    "engineering": 66
    },
    "cost": 2.74,
    "costTotal": 2716.37,
@@ -128,11 +112,7 @@
    "intelligence": 61,
    "scores": {
     "intelligence": 61,
-    "engineering": 65,
-    "finance": 60,
-    "legal": 57,
-    "strategy": 62,
-    "economics": 59
+    "engineering": 65
    },
    "cost": 1.95,
    "costTotal": 1937.18,
@@ -156,11 +136,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 35,
-    "finance": 39,
-    "legal": 34,
-    "strategy": 47,
-    "economics": 35
+    "engineering": 35
    },
    "cost": null,
    "costTotal": null,
@@ -184,11 +160,7 @@
    "intelligence": 57,
    "scores": {
     "intelligence": 57,
-    "engineering": 60,
-    "finance": 55,
-    "legal": 53,
-    "strategy": 58,
-    "economics": 54
+    "engineering": 60
    },
    "cost": 1.01,
    "costTotal": 1145.49,
@@ -212,11 +184,7 @@
    "intelligence": 43,
    "scores": {
     "intelligence": 43,
-    "engineering": 49,
-    "finance": 47,
-    "legal": 46,
-    "strategy": 50,
-    "economics": 46
+    "engineering": 49
    },
    "cost": 0.39,
    "costTotal": 662.26,
@@ -240,11 +208,7 @@
    "intelligence": 15,
    "scores": {
     "intelligence": 15,
-    "engineering": 21,
-    "finance": 31,
-    "legal": 25,
-    "strategy": 34,
-    "economics": 25
+    "engineering": 21
    },
    "cost": null,
    "costTotal": null,
@@ -268,12 +232,7 @@
    "intelligence": 41,
    "scores": {
     "intelligence": 41,
-    "engineering": 46,
-    "finance": 47,
-    "legal": 40,
-    "strategy": 52,
-    "economics": 44,
-    "healthcare": 43
+    "engineering": 46
    },
    "cost": 0.0773,
    "costTotal": 73.72,
@@ -297,12 +256,7 @@
    "intelligence": 24,
    "scores": {
     "intelligence": 24,
-    "engineering": 32,
-    "finance": 39,
-    "legal": 33,
-    "strategy": 44,
-    "economics": 34,
-    "healthcare": 35
+    "engineering": 32
    },
    "cost": 1.02,
    "costTotal": 705.29,
@@ -326,12 +280,7 @@
    "intelligence": 33,
    "scores": {
     "intelligence": 33,
-    "engineering": 37,
-    "finance": 45,
-    "legal": 38,
-    "strategy": 49,
-    "economics": 41,
-    "healthcare": 39
+    "engineering": 37
    },
    "cost": 0.76,
    "costTotal": 480.56,
@@ -355,12 +304,7 @@
    "intelligence": 25,
    "scores": {
     "intelligence": 25,
-    "engineering": 32,
-    "finance": 40,
-    "legal": 35,
-    "strategy": 44,
-    "economics": 35,
-    "healthcare": 34
+    "engineering": 32
    },
    "cost": 0.55,
    "costTotal": 356.09,
@@ -384,11 +328,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 30,
-    "finance": 39,
-    "legal": 34,
-    "strategy": 43,
-    "economics": 35
+    "engineering": 30
    },
    "cost": 0.41,
    "costTotal": 267.49,
@@ -412,11 +352,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 30,
-    "finance": 38,
-    "legal": 33,
-    "strategy": 43,
-    "economics": 34
+    "engineering": 30
    },
    "cost": 0.39,
    "costTotal": 256.74,
@@ -440,11 +376,7 @@
    "intelligence": 14,
    "scores": {
     "intelligence": 14,
-    "engineering": 20,
-    "finance": 29,
-    "legal": 26,
-    "strategy": 24,
-    "economics": 27
+    "engineering": 20
    },
    "cost": 0.65,
    "costTotal": 425.17,
@@ -468,12 +400,7 @@
    "intelligence": 47,
    "scores": {
     "intelligence": 47,
-    "engineering": 51,
-    "finance": 53,
-    "legal": 46,
-    "strategy": 55,
-    "economics": 50,
-    "healthcare": 47
+    "engineering": 51
    },
    "cost": 1.74,
    "costTotal": 1271.94,
@@ -497,11 +424,7 @@
    "intelligence": 42,
    "scores": {
     "intelligence": 42,
-    "engineering": 45,
-    "finance": 47,
-    "legal": 41,
-    "strategy": 53,
-    "economics": 44
+    "engineering": 45
    },
    "cost": 1.81,
    "costTotal": 1223.76,
@@ -525,11 +448,7 @@
    "intelligence": 40,
    "scores": {
     "intelligence": 40,
-    "engineering": 43,
-    "finance": 46,
-    "legal": 41,
-    "strategy": 52,
-    "economics": 43
+    "engineering": 43
    },
    "cost": 1.57,
    "costTotal": 1054.46,
@@ -553,12 +472,7 @@
    "intelligence": 11,
    "scores": {
     "intelligence": 11,
-    "engineering": 20,
-    "finance": 25,
-    "legal": 21,
-    "strategy": 23,
-    "economics": 23,
-    "healthcare": 19
+    "engineering": 20
    },
    "cost": 0,
    "costTotal": 0,
@@ -582,11 +496,7 @@
    "intelligence": 41,
    "scores": {
     "intelligence": 41,
-    "engineering": 44,
-    "finance": 46,
-    "legal": 40,
-    "strategy": 51,
-    "economics": 43
+    "engineering": 44
    },
    "cost": 1.43,
    "costTotal": 946.48,
@@ -610,11 +520,7 @@
    "intelligence": 40,
    "scores": {
     "intelligence": 40,
-    "engineering": 43,
-    "finance": 43,
-    "legal": 38,
-    "strategy": 49,
-    "economics": 41
+    "engineering": 43
    },
    "cost": 1.32,
    "costTotal": 843.8,
@@ -638,12 +544,7 @@
    "intelligence": 42,
    "scores": {
     "intelligence": 42,
-    "engineering": 48,
-    "finance": 51,
-    "legal": 43,
-    "strategy": 52,
-    "economics": 47,
-    "healthcare": 44
+    "engineering": 48
    },
    "cost": 5.08,
    "costTotal": 3497.15,
@@ -667,11 +568,7 @@
    "intelligence": 36,
    "scores": {
     "intelligence": 36,
-    "engineering": 40,
-    "finance": 43,
-    "legal": 38,
-    "strategy": 50,
-    "economics": 41
+    "engineering": 40
    },
    "cost": 3.3,
    "costTotal": 2189.04,
@@ -695,11 +592,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 35,
-    "finance": 38,
-    "legal": 33,
-    "strategy": 46,
-    "economics": 35
+    "engineering": 35
    },
    "cost": 2.71,
    "costTotal": 1685.57,
@@ -723,12 +616,7 @@
    "intelligence": 38,
    "scores": {
     "intelligence": 38,
-    "engineering": 43,
-    "finance": 48,
-    "legal": 42,
-    "strategy": 52,
-    "economics": 41,
-    "healthcare": 46
+    "engineering": 43
    },
    "cost": 1.67,
    "costTotal": 1417,
@@ -752,12 +640,7 @@
    "intelligence": 40,
    "scores": {
     "intelligence": 40,
-    "engineering": 48,
-    "finance": 52,
-    "legal": 47,
-    "strategy": 53,
-    "economics": 48,
-    "healthcare": 47
+    "engineering": 48
    },
    "cost": 1.48,
    "costTotal": 1096.84,
@@ -781,11 +664,7 @@
    "intelligence": 11,
    "scores": {
     "intelligence": 11,
-    "engineering": 21,
-    "finance": 23,
-    "legal": 22,
-    "strategy": 19,
-    "economics": 22
+    "engineering": 21
    },
    "cost": null,
    "costTotal": null,
@@ -809,12 +688,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 36,
-    "finance": 43,
-    "legal": 38,
-    "strategy": 49,
-    "economics": 37,
-    "healthcare": 39
+    "engineering": 36
    },
    "cost": 1.14,
    "costTotal": 773.11,
@@ -838,11 +712,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 29,
-    "finance": 37,
-    "legal": 29,
-    "strategy": 42,
-    "economics": 32
+    "engineering": 29
    },
    "cost": null,
    "costTotal": null,
@@ -866,11 +736,7 @@
    "intelligence": 20,
    "scores": {
     "intelligence": 20,
-    "engineering": 28,
-    "finance": 35,
-    "legal": 31,
-    "strategy": 35,
-    "economics": 33
+    "engineering": 28
    },
    "cost": 0.59,
    "costTotal": 405.84,
@@ -894,12 +760,7 @@
    "intelligence": 62,
    "scores": {
     "intelligence": 62,
-    "engineering": 67,
-    "finance": 65,
-    "legal": 64,
-    "strategy": 64,
-    "economics": 62,
-    "healthcare": 60
+    "engineering": 67
    },
    "cost": 6.44,
    "costTotal": 7787.91,
@@ -923,12 +784,7 @@
    "intelligence": 60,
    "scores": {
     "intelligence": 60,
-    "engineering": 65,
-    "finance": 63,
-    "legal": 63,
-    "strategy": 62,
-    "economics": 61,
-    "healthcare": 59
+    "engineering": 65
    },
    "cost": 3.74,
    "costTotal": 3694.62,
@@ -952,12 +808,7 @@
    "intelligence": 55,
    "scores": {
     "intelligence": 55,
-    "engineering": 61,
-    "finance": 60,
-    "legal": 60,
-    "strategy": 59,
-    "economics": 57,
-    "healthcare": 56
+    "engineering": 61
    },
    "cost": 1.9,
    "costTotal": 1865.54,
@@ -981,12 +832,7 @@
    "intelligence": 44,
    "scores": {
     "intelligence": 44,
-    "engineering": 52,
-    "finance": 55,
-    "legal": 55,
-    "strategy": 55,
-    "economics": 51,
-    "healthcare": 51
+    "engineering": 52
    },
    "cost": 0.88,
    "costTotal": 935.64,
@@ -1031,12 +877,7 @@
    "intelligence": 62,
    "scores": {
     "intelligence": 62,
-    "engineering": 67,
-    "finance": 61,
-    "legal": 59,
-    "strategy": 63,
-    "economics": 61,
-    "healthcare": 57
+    "engineering": 67
    },
    "cost": 4,
    "costTotal": 4530.46,
@@ -1060,12 +901,7 @@
    "intelligence": 57,
    "scores": {
     "intelligence": 57,
-    "engineering": 61,
-    "finance": 57,
-    "legal": 55,
-    "strategy": 59,
-    "economics": 57,
-    "healthcare": 53
+    "engineering": 61
    },
    "cost": 1.01,
    "costTotal": 1108.28,
@@ -1089,12 +925,7 @@
    "intelligence": 56,
    "scores": {
     "intelligence": 56,
-    "engineering": 60,
-    "finance": 55,
-    "legal": 53,
-    "strategy": 58,
-    "economics": 55,
-    "healthcare": 52
+    "engineering": 60
    },
    "cost": 0.65,
    "costTotal": 698.1,
@@ -1118,12 +949,7 @@
    "intelligence": 62,
    "scores": {
     "intelligence": 62,
-    "engineering": 65,
-    "finance": 60,
-    "legal": 57,
-    "strategy": 62,
-    "economics": 59,
-    "healthcare": 55
+    "engineering": 65
    },
    "cost": 2.52,
    "costTotal": 2483.62,
@@ -1147,12 +973,7 @@
    "intelligence": 55,
    "scores": {
     "intelligence": 55,
-    "engineering": 59,
-    "finance": 55,
-    "legal": 51,
-    "strategy": 58,
-    "economics": 55,
-    "healthcare": 51
+    "engineering": 59
    },
    "cost": 0.56,
    "costTotal": 552.68,
@@ -1176,12 +997,7 @@
    "intelligence": 60,
    "scores": {
     "intelligence": 60,
-    "engineering": 64,
-    "finance": 59,
-    "legal": 56,
-    "strategy": 62,
-    "economics": 58,
-    "healthcare": 54
+    "engineering": 64
    },
    "cost": 2.07,
    "costTotal": 2006.78,
@@ -1205,11 +1021,7 @@
    "intelligence": 28,
    "scores": {
     "intelligence": 28,
-    "engineering": 34,
-    "finance": 39,
-    "legal": 36,
-    "strategy": 45,
-    "economics": 36
+    "engineering": 34
    },
    "cost": null,
    "costTotal": null,
@@ -1233,12 +1045,7 @@
    "intelligence": 52,
    "scores": {
     "intelligence": 52,
-    "engineering": 56,
-    "finance": 52,
-    "legal": 49,
-    "strategy": 56,
-    "economics": 51,
-    "healthcare": 48
+    "engineering": 56
    },
    "cost": 0.41,
    "costTotal": 405.17,
@@ -1262,12 +1069,7 @@
    "intelligence": 57,
    "scores": {
     "intelligence": 57,
-    "engineering": 60,
-    "finance": 55,
-    "legal": 53,
-    "strategy": 57,
-    "economics": 53,
-    "healthcare": 50
+    "engineering": 60
    },
    "cost": 1.62,
    "costTotal": 1456.8,
@@ -1291,12 +1093,7 @@
    "intelligence": 41,
    "scores": {
     "intelligence": 41,
-    "engineering": 44,
-    "finance": 42,
-    "legal": 40,
-    "strategy": 48,
-    "economics": 41,
-    "healthcare": 41
+    "engineering": 44
    },
    "cost": 0.18,
    "costTotal": 224.22,
@@ -1320,12 +1117,7 @@
    "intelligence": 46,
    "scores": {
     "intelligence": 46,
-    "engineering": 51,
-    "finance": 45,
-    "legal": 46,
-    "strategy": 49,
-    "economics": 44,
-    "healthcare": 42
+    "engineering": 51
    },
    "cost": 0.66,
    "costTotal": 794.01,
@@ -1349,11 +1141,7 @@
    "intelligence": 24,
    "scores": {
     "intelligence": 24,
-    "engineering": 30,
-    "finance": 30,
-    "legal": 25,
-    "strategy": 42,
-    "economics": 29
+    "engineering": 30
    },
    "cost": 0.0562,
    "costTotal": 52.21,
@@ -1377,12 +1165,7 @@
    "intelligence": 43,
    "scores": {
     "intelligence": 43,
-    "engineering": 50,
-    "finance": 54,
-    "legal": 50,
-    "strategy": 57,
-    "economics": 51,
-    "healthcare": 48
+    "engineering": 50
    },
    "cost": 3.27,
    "costTotal": 2394.31,
@@ -1406,12 +1189,7 @@
    "intelligence": 54,
    "scores": {
     "intelligence": 54,
-    "engineering": 60,
-    "finance": 58,
-    "legal": 57,
-    "strategy": 58,
-    "economics": 55,
-    "healthcare": 53
+    "engineering": 60
    },
    "cost": 3.16,
    "costTotal": 4085.72,
@@ -1435,12 +1213,7 @@
    "intelligence": 51,
    "scores": {
     "intelligence": 51,
-    "engineering": 57,
-    "finance": 56,
-    "legal": 55,
-    "strategy": 55,
-    "economics": 53,
-    "healthcare": 52
+    "engineering": 57
    },
    "cost": 1.87,
    "costTotal": 1768.4,
@@ -1464,12 +1237,7 @@
    "intelligence": 41,
    "scores": {
     "intelligence": 41,
-    "engineering": 49,
-    "finance": 51,
-    "legal": 51,
-    "strategy": 52,
-    "economics": 48,
-    "healthcare": 47
+    "engineering": 49
    },
    "cost": 0.8,
    "costTotal": 803.94,
@@ -1493,12 +1261,7 @@
    "intelligence": 27,
    "scores": {
     "intelligence": 27,
-    "engineering": 36,
-    "finance": 41,
-    "legal": 42,
-    "strategy": 42,
-    "economics": 38,
-    "healthcare": 39
+    "engineering": 36
    },
    "cost": 0.37,
    "costTotal": 390.18,
@@ -1522,11 +1285,7 @@
    "intelligence": 19,
    "scores": {
     "intelligence": 19,
-    "engineering": 26,
-    "finance": 35,
-    "legal": 31,
-    "strategy": 32,
-    "economics": 30
+    "engineering": 26
    },
    "cost": null,
    "costTotal": null,
@@ -1550,12 +1309,7 @@
    "intelligence": 65,
    "scores": {
     "intelligence": 65,
-    "engineering": 73,
-    "finance": 65,
-    "legal": 63,
-    "strategy": 67,
-    "economics": 67,
-    "healthcare": 65
+    "engineering": 73
    },
    "cost": 26.54,
    "costTotal": 22191.42,
@@ -1579,12 +1333,7 @@
    "intelligence": 36,
    "scores": {
     "intelligence": 36,
-    "engineering": 42,
-    "finance": 45,
-    "legal": 38,
-    "strategy": 49,
-    "economics": 41,
-    "healthcare": 41
+    "engineering": 42
    },
    "cost": 0.18,
    "costTotal": 145.45,
@@ -1608,11 +1357,7 @@
    "intelligence": 62,
    "scores": {
     "intelligence": 62,
-    "engineering": 70,
-    "finance": 63,
-    "legal": 62,
-    "strategy": 65,
-    "economics": 64
+    "engineering": 70
    },
    "cost": 14.83,
    "costTotal": 11741.62,
@@ -1636,11 +1381,7 @@
    "intelligence": 34,
    "scores": {
     "intelligence": 34,
-    "engineering": 41,
-    "finance": 44,
-    "legal": 38,
-    "strategy": 49,
-    "economics": 40
+    "engineering": 41
    },
    "cost": 0.15,
    "costTotal": 116.23,
@@ -1664,11 +1405,7 @@
    "intelligence": 62,
    "scores": {
     "intelligence": 62,
-    "engineering": 70,
-    "finance": 63,
-    "legal": 60,
-    "strategy": 64,
-    "economics": 63
+    "engineering": 70
    },
    "cost": 9.08,
    "costTotal": 7105.77,
@@ -1692,11 +1429,7 @@
    "intelligence": 56,
    "scores": {
     "intelligence": 56,
-    "engineering": 65,
-    "finance": 60,
-    "legal": 58,
-    "strategy": 62,
-    "economics": 60
+    "engineering": 65
    },
    "cost": 3.8,
    "costTotal": 3359.66,
@@ -1720,11 +1453,7 @@
    "intelligence": 54,
    "scores": {
     "intelligence": 54,
-    "engineering": 62,
-    "finance": 58,
-    "legal": 57,
-    "strategy": 61,
-    "economics": 58
+    "engineering": 62
    },
    "cost": 3.1,
    "costTotal": 2861.78,
@@ -1748,11 +1477,7 @@
    "intelligence": 24,
    "scores": {
     "intelligence": 24,
-    "engineering": 31,
-    "finance": 36,
-    "legal": 33,
-    "strategy": 40,
-    "economics": 34
+    "engineering": 31
    },
    "cost": 0.45,
    "costTotal": 317.48,
@@ -1776,12 +1501,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 39,
-    "finance": 44,
-    "legal": 42,
-    "strategy": 43,
-    "economics": 43,
-    "healthcare": 41
+    "engineering": 39
    },
    "cost": 1.18,
    "costTotal": 791.81,
@@ -1805,12 +1525,7 @@
    "intelligence": 35,
    "scores": {
     "intelligence": 35,
-    "engineering": 41,
-    "finance": 38,
-    "legal": 35,
-    "strategy": 49,
-    "economics": 38,
-    "healthcare": 43
+    "engineering": 41
    },
    "cost": 1.03,
    "costTotal": 1021.46,
@@ -1834,12 +1549,7 @@
    "intelligence": 26,
    "scores": {
     "intelligence": 26,
-    "engineering": 33,
-    "finance": 39,
-    "legal": 35,
-    "strategy": 43,
-    "economics": 36,
-    "healthcare": 37
+    "engineering": 33
    },
    "cost": 2.06,
    "costTotal": 1359.61,
@@ -1863,11 +1573,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 31,
-    "finance": 35,
-    "legal": 31,
-    "strategy": 39,
-    "economics": 32
+    "engineering": 31
    },
    "cost": 1.41,
    "costTotal": 936.45,
@@ -1891,12 +1597,7 @@
    "intelligence": 60,
    "scores": {
     "intelligence": 60,
-    "engineering": 65,
-    "finance": 63,
-    "legal": 62,
-    "strategy": 61,
-    "economics": 60,
-    "healthcare": 57
+    "engineering": 65
    },
    "cost": 7.76,
    "costTotal": 8239.69,
@@ -1920,12 +1621,7 @@
    "intelligence": 58,
    "scores": {
     "intelligence": 58,
-    "engineering": 64,
-    "finance": 60,
-    "legal": 59,
-    "strategy": 58,
-    "economics": 58,
-    "healthcare": 55
+    "engineering": 64
    },
    "cost": 6.59,
    "costTotal": 5903.03,
@@ -1949,12 +1645,7 @@
    "intelligence": 54,
    "scores": {
     "intelligence": 54,
-    "engineering": 60,
-    "finance": 56,
-    "legal": 54,
-    "strategy": 53,
-    "economics": 55,
-    "healthcare": 52
+    "engineering": 60
    },
    "cost": 7.19,
    "costTotal": 5725.02,
@@ -1978,11 +1669,7 @@
    "intelligence": 2,
    "scores": {
     "intelligence": 2,
-    "engineering": 5,
-    "finance": 4,
-    "legal": 5,
-    "strategy": 3,
-    "economics": 5
+    "engineering": 5
    },
    "cost": 0.12,
    "costTotal": 108.92,
@@ -2006,11 +1693,7 @@
    "intelligence": 6,
    "scores": {
     "intelligence": 6,
-    "engineering": 16,
-    "finance": 17,
-    "legal": 16,
-    "strategy": 9,
-    "economics": 16
+    "engineering": 16
    },
    "cost": 0.17,
    "costTotal": 169.36,
@@ -2034,12 +1717,7 @@
    "intelligence": 51,
    "scores": {
     "intelligence": 51,
-    "engineering": 55,
-    "finance": 49,
-    "legal": 46,
-    "strategy": 50,
-    "economics": 48,
-    "healthcare": 45
+    "engineering": 55
    },
    "cost": 0.96,
    "costTotal": 972.34,
@@ -2063,11 +1741,7 @@
    "intelligence": 45,
    "scores": {
     "intelligence": 45,
-    "engineering": 49,
-    "finance": 48,
-    "legal": 44,
-    "strategy": 49,
-    "economics": 46
+    "engineering": 49
    },
    "cost": 0.4,
    "costTotal": 400.18,
@@ -2091,11 +1765,7 @@
    "intelligence": 43,
    "scores": {
     "intelligence": 43,
-    "engineering": 47,
-    "finance": 44,
-    "legal": 42,
-    "strategy": 47,
-    "economics": 43
+    "engineering": 47
    },
    "cost": 0.26,
    "costTotal": 266.79,
@@ -2119,11 +1789,7 @@
    "intelligence": 38,
    "scores": {
     "intelligence": 38,
-    "engineering": 43,
-    "finance": 42,
-    "legal": 40,
-    "strategy": 45,
-    "economics": 41
+    "engineering": 43
    },
    "cost": 0.17,
    "costTotal": 190.36,
@@ -2147,11 +1813,7 @@
    "intelligence": 29,
    "scores": {
     "intelligence": 29,
-    "engineering": 35,
-    "finance": 38,
-    "legal": 37,
-    "strategy": 42,
-    "economics": 36
+    "engineering": 35
    },
    "cost": 0.0713,
    "costTotal": 111.16,
@@ -2175,11 +1837,7 @@
    "intelligence": 30,
    "scores": {
     "intelligence": 30,
-    "engineering": 33,
-    "finance": 34,
-    "legal": 28,
-    "strategy": 40,
-    "economics": 32
+    "engineering": 33
    },
    "cost": 0.23,
    "costTotal": 213.33,
@@ -2203,11 +1861,7 @@
    "intelligence": 20,
    "scores": {
     "intelligence": 20,
-    "engineering": 27,
-    "finance": 33,
-    "legal": 27,
-    "strategy": 36,
-    "economics": 28
+    "engineering": 27
    },
    "cost": null,
    "costTotal": null,
@@ -2231,12 +1885,7 @@
    "intelligence": 47,
    "scores": {
     "intelligence": 47,
-    "engineering": 51,
-    "finance": 53,
-    "legal": 49,
-    "strategy": 58,
-    "economics": 50,
-    "healthcare": 52
+    "engineering": 51
    },
    "cost": 3.68,
    "costTotal": 3152.8,
@@ -2260,12 +1909,7 @@
    "intelligence": 30,
    "scores": {
     "intelligence": 30,
-    "engineering": 36,
-    "finance": 43,
-    "legal": 36,
-    "strategy": 48,
-    "economics": 36,
-    "healthcare": 38
+    "engineering": 36
    },
    "cost": 3.19,
    "costTotal": 2009.23,
@@ -2289,12 +1933,7 @@
    "intelligence": 29,
    "scores": {
     "intelligence": 29,
-    "engineering": 34,
-    "finance": 39,
-    "legal": 33,
-    "strategy": 51,
-    "economics": 37,
-    "healthcare": 37
+    "engineering": 34
    },
    "cost": 0.49,
    "costTotal": 358.99,
@@ -2318,12 +1957,7 @@
    "intelligence": 32,
    "scores": {
     "intelligence": 32,
-    "engineering": 37,
-    "finance": 42,
-    "legal": 38,
-    "strategy": 49,
-    "economics": 38,
-    "healthcare": 41
+    "engineering": 37
    },
    "cost": 0.6,
    "costTotal": 520.63,
@@ -2347,11 +1981,7 @@
    "intelligence": 29,
    "scores": {
     "intelligence": 29,
-    "engineering": 34,
-    "finance": 39,
-    "legal": 34,
-    "strategy": 48,
-    "economics": 35
+    "engineering": 34
    },
    "cost": 0.46,
    "costTotal": 384.14,
@@ -2375,11 +2005,7 @@
    "intelligence": 19,
    "scores": {
     "intelligence": 19,
-    "engineering": 25,
-    "finance": 37,
-    "legal": 32,
-    "strategy": 40,
-    "economics": 32
+    "engineering": 25
    },
    "cost": 0.43,
    "costTotal": 310.24,
@@ -2403,12 +2029,7 @@
    "intelligence": 18,
    "scores": {
     "intelligence": 18,
-    "engineering": 25,
-    "finance": 30,
-    "legal": 28,
-    "strategy": 34,
-    "economics": 27,
-    "healthcare": 31
+    "engineering": 25
    },
    "cost": 0.28,
    "costTotal": 249.83,
@@ -2432,12 +2053,7 @@
    "intelligence": 25,
    "scores": {
     "intelligence": 25,
-    "engineering": 35,
-    "finance": 42,
-    "legal": 40,
-    "strategy": 43,
-    "economics": 40,
-    "healthcare": 39
+    "engineering": 35
    },
    "cost": 1.77,
    "costTotal": 1514.13,
@@ -2461,12 +2077,7 @@
    "intelligence": 14,
    "scores": {
     "intelligence": 14,
-    "engineering": 23,
-    "finance": 27,
-    "legal": 25,
-    "strategy": 22,
-    "economics": 26,
-    "healthcare": 21
+    "engineering": 23
    },
    "cost": 0.51,
    "costTotal": 437.63,
@@ -2490,12 +2101,7 @@
    "intelligence": 50,
    "scores": {
     "intelligence": 50,
-    "engineering": 55,
-    "finance": 55,
-    "legal": 51,
-    "strategy": 58,
-    "economics": 54,
-    "healthcare": 52
+    "engineering": 55
    },
    "cost": null,
    "costTotal": null,
@@ -2519,12 +2125,7 @@
    "intelligence": 44,
    "scores": {
     "intelligence": 44,
-    "engineering": 50,
-    "finance": 51,
-    "legal": 47,
-    "strategy": 54,
-    "economics": 50,
-    "healthcare": 49
+    "engineering": 50
    },
    "cost": 6.95,
    "costTotal": 5414.45,
@@ -2548,11 +2149,7 @@
    "intelligence": 41,
    "scores": {
     "intelligence": 41,
-    "engineering": 47,
-    "finance": 50,
-    "legal": 46,
-    "strategy": 54,
-    "economics": 48
+    "engineering": 47
    },
    "cost": 4.56,
    "costTotal": 3520.18,
@@ -2576,11 +2173,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 28,
-    "finance": 31,
-    "legal": 26,
-    "strategy": 39,
-    "economics": 28
+    "engineering": 28
    },
    "cost": 0.13,
    "costTotal": 123.81,
@@ -2604,12 +2197,7 @@
    "intelligence": 37,
    "scores": {
     "intelligence": 37,
-    "engineering": 43,
-    "finance": 44,
-    "legal": 39,
-    "strategy": 39,
-    "economics": 43,
-    "healthcare": 37
+    "engineering": 43
    },
    "cost": 1.87,
    "costTotal": 1256.6,
@@ -2633,12 +2221,7 @@
    "intelligence": 35,
    "scores": {
     "intelligence": 35,
-    "engineering": 41,
-    "finance": 41,
-    "legal": 37,
-    "strategy": 39,
-    "economics": 41,
-    "healthcare": 34
+    "engineering": 41
    },
    "cost": 1.09,
    "costTotal": 709.19,
@@ -2662,12 +2245,7 @@
    "intelligence": 30,
    "scores": {
     "intelligence": 30,
-    "engineering": 37,
-    "finance": 38,
-    "legal": 35,
-    "strategy": 37,
-    "economics": 38,
-    "healthcare": 32
+    "engineering": 37
    },
    "cost": 0.66,
    "costTotal": 425.22,
@@ -2691,12 +2269,7 @@
    "intelligence": 25,
    "scores": {
     "intelligence": 25,
-    "engineering": 32,
-    "finance": 35,
-    "legal": 33,
-    "strategy": 33,
-    "economics": 34,
-    "healthcare": 31
+    "engineering": 32
    },
    "cost": 0.34,
    "costTotal": 226.13,
@@ -2720,12 +2293,7 @@
    "intelligence": 19,
    "scores": {
     "intelligence": 19,
-    "engineering": 27,
-    "finance": 29,
-    "legal": 27,
-    "strategy": 27,
-    "economics": 29,
-    "healthcare": 25
+    "engineering": 27
    },
    "cost": 0.12,
    "costTotal": 92.8,
@@ -2749,12 +2317,7 @@
    "intelligence": 25,
    "scores": {
     "intelligence": 25,
-    "engineering": 31,
-    "finance": 38,
-    "legal": 33,
-    "strategy": 43,
-    "economics": 34,
-    "healthcare": 34
+    "engineering": 31
    },
    "cost": 4.21,
    "costTotal": 2923.39,
@@ -2799,12 +2362,7 @@
    "intelligence": 51,
    "scores": {
     "intelligence": 51,
-    "engineering": 57,
-    "finance": 56,
-    "legal": 55,
-    "strategy": 57,
-    "economics": 53,
-    "healthcare": 51
+    "engineering": 57
    },
    "cost": 7.06,
    "costTotal": 5686.6,
@@ -2828,11 +2386,7 @@
    "intelligence": 48,
    "scores": {
     "intelligence": 48,
-    "engineering": 53,
-    "finance": 53,
-    "legal": 52,
-    "strategy": 56,
-    "economics": 49
+    "engineering": 53
    },
    "cost": 8.63,
    "costTotal": 6214.34,
@@ -2856,12 +2410,7 @@
    "intelligence": 55,
    "scores": {
     "intelligence": 55,
-    "engineering": 59,
-    "finance": 56,
-    "legal": 54,
-    "strategy": 58,
-    "economics": 56,
-    "healthcare": 52
+    "engineering": 59
    },
    "cost": 1.46,
    "costTotal": 1237.96,
@@ -2885,12 +2434,7 @@
    "intelligence": 52,
    "scores": {
     "intelligence": 52,
-    "engineering": 57,
-    "finance": 55,
-    "legal": 54,
-    "strategy": 57,
-    "economics": 55,
-    "healthcare": 51
+    "engineering": 57
    },
    "cost": 0.85,
    "costTotal": 775.12,
@@ -2914,12 +2458,7 @@
    "intelligence": 50,
    "scores": {
     "intelligence": 50,
-    "engineering": 55,
-    "finance": 53,
-    "legal": 52,
-    "strategy": 55,
-    "economics": 53,
-    "healthcare": 49
+    "engineering": 55
    },
    "cost": 0.64,
    "costTotal": 611.84,
@@ -2943,12 +2482,7 @@
    "intelligence": 46,
    "scores": {
     "intelligence": 46,
-    "engineering": 52,
-    "finance": 51,
-    "legal": 49,
-    "strategy": 53,
-    "economics": 50,
-    "healthcare": 46
+    "engineering": 52
    },
    "cost": 0.38,
    "costTotal": 413.44,
@@ -2972,12 +2506,7 @@
    "intelligence": 35,
    "scores": {
     "intelligence": 35,
-    "engineering": 43,
-    "finance": 44,
-    "legal": 43,
-    "strategy": 46,
-    "economics": 43,
-    "healthcare": 40
+    "engineering": 43
    },
    "cost": 0.17,
    "costTotal": 257.78,
@@ -3001,12 +2530,7 @@
    "intelligence": 55,
    "scores": {
     "intelligence": 55,
-    "engineering": 59,
-    "finance": 56,
-    "legal": 52,
-    "strategy": 58,
-    "economics": 54,
-    "healthcare": 54
+    "engineering": 59
    },
    "cost": 10.02,
    "costTotal": 7980.63,
@@ -3030,12 +2554,7 @@
    "intelligence": 50,
    "scores": {
     "intelligence": 50,
-    "engineering": 54,
-    "finance": 49,
-    "legal": 47,
-    "strategy": 54,
-    "economics": 48,
-    "healthcare": 47
+    "engineering": 54
    },
    "cost": 4.09,
    "costTotal": 2902.5,
@@ -3059,12 +2578,7 @@
    "intelligence": 41,
    "scores": {
     "intelligence": 41,
-    "engineering": 46,
-    "finance": 44,
-    "legal": 44,
-    "strategy": 51,
-    "economics": 45,
-    "healthcare": 44
+    "engineering": 46
    },
    "cost": 1.64,
    "costTotal": 1268.3,
@@ -3088,12 +2602,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 37,
-    "finance": 41,
-    "legal": 39,
-    "strategy": 47,
-    "economics": 39,
-    "healthcare": 40
+    "engineering": 37
    },
    "cost": 0.78,
    "costTotal": 679.16,
@@ -3117,12 +2626,7 @@
    "intelligence": 26,
    "scores": {
     "intelligence": 26,
-    "engineering": 33,
-    "finance": 36,
-    "legal": 37,
-    "strategy": 42,
-    "economics": 35,
-    "healthcare": 37
+    "engineering": 33
    },
    "cost": 0.51,
    "costTotal": 499.2,
@@ -3146,12 +2650,7 @@
    "intelligence": 59,
    "scores": {
     "intelligence": 59,
-    "engineering": 65,
-    "finance": 59,
-    "legal": 58,
-    "strategy": 61,
-    "economics": 60,
-    "healthcare": 58
+    "engineering": 65
    },
    "cost": 10.04,
    "costTotal": 8909.67,
@@ -3175,12 +2674,7 @@
    "intelligence": 28,
    "scores": {
     "intelligence": 28,
-    "engineering": 33,
-    "finance": 34,
-    "legal": 32,
-    "strategy": 43,
-    "economics": 35,
-    "healthcare": 35
+    "engineering": 33
    },
    "cost": 0.2,
    "costTotal": 165.93,
@@ -3225,12 +2719,7 @@
    "intelligence": 44,
    "scores": {
     "intelligence": 44,
-    "engineering": 49,
-    "finance": 47,
-    "legal": 46,
-    "strategy": 52,
-    "economics": 48,
-    "healthcare": 45
+    "engineering": 49
    },
    "cost": 3.28,
    "costTotal": 2370.43,
@@ -3254,12 +2743,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 29,
-    "finance": 31,
-    "legal": 28,
-    "strategy": 39,
-    "economics": 31,
-    "healthcare": 30
+    "engineering": 29
    },
    "cost": 0.14,
    "costTotal": 103.12,
@@ -3304,12 +2788,7 @@
    "intelligence": 58,
    "scores": {
     "intelligence": 58,
-    "engineering": 63,
-    "finance": 56,
-    "legal": 55,
-    "strategy": 59,
-    "economics": 58,
-    "healthcare": 56
+    "engineering": 63
    },
    "cost": 6.05,
    "costTotal": 4765.91,
@@ -3354,12 +2833,7 @@
    "intelligence": 21,
    "scores": {
     "intelligence": 21,
-    "engineering": 27,
-    "finance": 29,
-    "legal": 27,
-    "strategy": 38,
-    "economics": 29,
-    "healthcare": 29
+    "engineering": 27
    },
    "cost": 0.0845,
    "costTotal": 69.36,
@@ -3383,12 +2857,7 @@
    "intelligence": 52,
    "scores": {
     "intelligence": 52,
-    "engineering": 58,
-    "finance": 53,
-    "legal": 52,
-    "strategy": 58,
-    "economics": 55,
-    "healthcare": 52
+    "engineering": 58
    },
    "cost": 3.46,
    "costTotal": 2715.98,
@@ -3410,9 +2879,7 @@
    "effortLabel": "Default",
    "effortOrder": 35,
    "intelligence": null,
-   "scores": {
-    "strategy": 21
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 277,
@@ -3435,12 +2902,7 @@
    "intelligence": 18,
    "scores": {
     "intelligence": 18,
-    "engineering": 25,
-    "finance": 26,
-    "legal": 24,
-    "strategy": 34,
-    "economics": 27,
-    "healthcare": 27
+    "engineering": 25
    },
    "cost": 0.0459,
    "costTotal": 42.32,
@@ -3485,12 +2947,7 @@
    "intelligence": 48,
    "scores": {
     "intelligence": 48,
-    "engineering": 54,
-    "finance": 51,
-    "legal": 50,
-    "strategy": 56,
-    "economics": 53,
-    "healthcare": 51
+    "engineering": 54
    },
    "cost": 2.45,
    "costTotal": 2031.27,
@@ -3535,12 +2992,7 @@
    "intelligence": 35,
    "scores": {
     "intelligence": 35,
-    "engineering": 43,
-    "finance": 42,
-    "legal": 43,
-    "strategy": 48,
-    "economics": 44,
-    "healthcare": 45
+    "engineering": 43
    },
    "cost": 0.98,
    "costTotal": 979.66,
@@ -3564,12 +3016,7 @@
    "intelligence": 10,
    "scores": {
     "intelligence": 10,
-    "engineering": 19,
-    "finance": 17,
-    "legal": 16,
-    "strategy": 17,
-    "economics": 19,
-    "healthcare": 16
+    "engineering": 19
    },
    "cost": 0.0056,
    "costTotal": 10,
@@ -3593,12 +3040,7 @@
    "intelligence": 9,
    "scores": {
     "intelligence": 9,
-    "engineering": 17,
-    "finance": 19,
-    "legal": 17,
-    "strategy": 17,
-    "economics": 19,
-    "healthcare": 16
+    "engineering": 17
    },
    "cost": 0.0985,
    "costTotal": 67.36,
@@ -3643,12 +3085,7 @@
    "intelligence": 35,
    "scores": {
     "intelligence": 35,
-    "engineering": 42,
-    "finance": 52,
-    "legal": 47,
-    "strategy": 55,
-    "economics": 46,
-    "healthcare": 47
+    "engineering": 42
    },
    "cost": 12.43,
    "costTotal": 8743.93,
@@ -3672,12 +3109,7 @@
    "intelligence": 35,
    "scores": {
     "intelligence": 35,
-    "engineering": 42,
-    "finance": 51,
-    "legal": 47,
-    "strategy": 53,
-    "economics": 46,
-    "healthcare": 46
+    "engineering": 42
    },
    "cost": 9.39,
    "costTotal": 6624.51,
@@ -3701,12 +3133,7 @@
    "intelligence": 27,
    "scores": {
     "intelligence": 27,
-    "engineering": 31,
-    "finance": 37,
-    "legal": 34,
-    "strategy": 46,
-    "economics": 32,
-    "healthcare": 35
+    "engineering": 31
    },
    "cost": 0.13,
    "costTotal": 106.14,
@@ -3730,12 +3157,7 @@
    "intelligence": 30,
    "scores": {
     "intelligence": 30,
-    "engineering": 34,
-    "finance": 39,
-    "legal": 35,
-    "strategy": 47,
-    "economics": 36,
-    "healthcare": 36
+    "engineering": 34
    },
    "cost": 0.26,
    "costTotal": 220.73,
@@ -3759,12 +3181,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 38,
-    "finance": 45,
-    "legal": 44,
-    "strategy": 49,
-    "economics": 41,
-    "healthcare": 43
+    "engineering": 38
    },
    "cost": 3.72,
    "costTotal": 2600.26,
@@ -3788,12 +3205,7 @@
    "intelligence": 29,
    "scores": {
     "intelligence": 29,
-    "engineering": 37,
-    "finance": 41,
-    "legal": 39,
-    "strategy": 44,
-    "economics": 39,
-    "healthcare": 40
+    "engineering": 37
    },
    "cost": 3.94,
    "costTotal": 2624.41,
@@ -3880,12 +3292,7 @@
    "intelligence": 57,
    "scores": {
     "intelligence": 57,
-    "engineering": 62,
-    "finance": 57,
-    "legal": 56,
-    "strategy": 58,
-    "economics": 57,
-    "healthcare": 54
+    "engineering": 62
    },
    "cost": 7.09,
    "costTotal": 6167.37,
@@ -3909,12 +3316,7 @@
    "intelligence": 55,
    "scores": {
     "intelligence": 55,
-    "engineering": 60,
-    "finance": 57,
-    "legal": 56,
-    "strategy": 58,
-    "economics": 57,
-    "healthcare": 53
+    "engineering": 60
    },
    "cost": 3.91,
    "costTotal": 3959.69,
@@ -3938,12 +3340,7 @@
    "intelligence": 55,
    "scores": {
     "intelligence": 55,
-    "engineering": 60,
-    "finance": 56,
-    "legal": 55,
-    "strategy": 57,
-    "economics": 56,
-    "healthcare": 52
+    "engineering": 60
    },
    "cost": 3.45,
    "costTotal": 3374.48,
@@ -3967,11 +3364,7 @@
    "intelligence": 11,
    "scores": {
     "intelligence": 11,
-    "engineering": 19,
-    "finance": 25,
-    "legal": 21,
-    "strategy": 22,
-    "economics": 23
+    "engineering": 19
    },
    "cost": null,
    "costTotal": null,
@@ -3995,11 +3388,7 @@
    "intelligence": 8,
    "scores": {
     "intelligence": 8,
-    "engineering": 17,
-    "finance": 21,
-    "legal": 17,
-    "strategy": 16,
-    "economics": 20
+    "engineering": 17
    },
    "cost": null,
    "costTotal": null,
@@ -4023,11 +3412,7 @@
    "intelligence": 14,
    "scores": {
     "intelligence": 14,
-    "engineering": 23,
-    "finance": 29,
-    "legal": 24,
-    "strategy": 27,
-    "economics": 27
+    "engineering": 23
    },
    "cost": null,
    "costTotal": null,
@@ -4051,11 +3436,7 @@
    "intelligence": 14,
    "scores": {
     "intelligence": 14,
-    "engineering": 23,
-    "finance": 29,
-    "legal": 24,
-    "strategy": 28,
-    "economics": 27
+    "engineering": 23
    },
    "cost": null,
    "costTotal": null,
@@ -4079,11 +3460,7 @@
    "intelligence": 3,
    "scores": {
     "intelligence": 3,
-    "engineering": 8,
-    "finance": 9,
-    "legal": 7,
-    "strategy": 3,
-    "economics": 9
+    "engineering": 8
    },
    "cost": null,
    "costTotal": null,
@@ -4107,12 +3484,7 @@
    "intelligence": 18,
    "scores": {
     "intelligence": 18,
-    "engineering": 27,
-    "finance": 32,
-    "legal": 29,
-    "strategy": 33,
-    "economics": 30,
-    "healthcare": 29
+    "engineering": 27
    },
    "cost": 0,
    "costTotal": 0,
@@ -4136,12 +3508,7 @@
    "intelligence": 52,
    "scores": {
     "intelligence": 52,
-    "engineering": 57,
-    "finance": 54,
-    "legal": 52,
-    "strategy": 56,
-    "economics": 53,
-    "healthcare": 50
+    "engineering": 57
    },
    "cost": 3,
    "costTotal": 2841.52,
@@ -4165,12 +3532,7 @@
    "intelligence": 43,
    "scores": {
     "intelligence": 43,
-    "engineering": 50,
-    "finance": 48,
-    "legal": 48,
-    "strategy": 50,
-    "economics": 47,
-    "healthcare": 45
+    "engineering": 50
    },
    "cost": 1.54,
    "costTotal": 1777.73,
@@ -4194,12 +3556,7 @@
    "intelligence": 37,
    "scores": {
     "intelligence": 37,
-    "engineering": 44,
-    "finance": 49,
-    "legal": 45,
-    "strategy": 50,
-    "economics": 47,
-    "healthcare": 44
+    "engineering": 44
    },
    "cost": 2.39,
    "costTotal": 1905.84,
@@ -4221,13 +3578,7 @@
    "effortLabel": "Xhigh",
    "effortOrder": 50,
    "intelligence": null,
-   "scores": {
-    "finance": 46,
-    "legal": 43,
-    "strategy": 48,
-    "economics": 44,
-    "healthcare": 42
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 183,
@@ -4250,12 +3601,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 39,
-    "finance": 42,
-    "legal": 42,
-    "strategy": 47,
-    "economics": 40,
-    "healthcare": 38
+    "engineering": 39
    },
    "cost": 3.02,
    "costTotal": 2389.73,
@@ -4279,12 +3625,7 @@
    "intelligence": 34,
    "scores": {
     "intelligence": 34,
-    "engineering": 39,
-    "finance": 45,
-    "legal": 41,
-    "strategy": 47,
-    "economics": 43,
-    "healthcare": 41
+    "engineering": 39
    },
    "cost": 10.03,
    "costTotal": 6357.86,
@@ -4308,12 +3649,7 @@
    "intelligence": 30,
    "scores": {
     "intelligence": 30,
-    "engineering": 37,
-    "finance": 42,
-    "legal": 42,
-    "strategy": 47,
-    "economics": 39,
-    "healthcare": 38
+    "engineering": 37
    },
    "cost": 2.61,
    "costTotal": 1967.92,
@@ -4337,12 +3673,7 @@
    "intelligence": 22,
    "scores": {
     "intelligence": 22,
-    "engineering": 31,
-    "finance": 34,
-    "legal": 33,
-    "strategy": 35,
-    "economics": 34,
-    "healthcare": 31
+    "engineering": 31
    },
    "cost": null,
    "costTotal": null,
@@ -4366,12 +3697,7 @@
    "intelligence": 49,
    "scores": {
     "intelligence": 49,
-    "engineering": 57,
-    "finance": 54,
-    "legal": 54,
-    "strategy": 58,
-    "economics": 57,
-    "healthcare": 51
+    "engineering": 57
    },
    "cost": 12.99,
    "costTotal": 13326.78,
@@ -4395,12 +3721,7 @@
    "intelligence": 50,
    "scores": {
     "intelligence": 50,
-    "engineering": 57,
-    "finance": 54,
-    "legal": 54,
-    "strategy": 56,
-    "economics": 56,
-    "healthcare": 51
+    "engineering": 57
    },
    "cost": 10.85,
    "costTotal": 10096.62,
@@ -4424,12 +3745,7 @@
    "intelligence": 47,
    "scores": {
     "intelligence": 47,
-    "engineering": 54,
-    "finance": 50,
-    "legal": 50,
-    "strategy": 54,
-    "economics": 52,
-    "healthcare": 48
+    "engineering": 54
    },
    "cost": 7.54,
    "costTotal": 6617.89,
@@ -4453,12 +3769,7 @@
    "intelligence": 43,
    "scores": {
     "intelligence": 43,
-    "engineering": 50,
-    "finance": 47,
-    "legal": 48,
-    "strategy": 52,
-    "economics": 50,
-    "healthcare": 45
+    "engineering": 50
    },
    "cost": 5.56,
    "costTotal": 4896.58,
@@ -4482,12 +3793,7 @@
    "intelligence": 39,
    "scores": {
     "intelligence": 39,
-    "engineering": 46,
-    "finance": 48,
-    "legal": 47,
-    "strategy": 51,
-    "economics": 48,
-    "healthcare": 44
+    "engineering": 46
    },
    "cost": 4.47,
    "costTotal": 3885.94,
@@ -4511,11 +3817,7 @@
    "intelligence": 14,
    "scores": {
     "intelligence": 14,
-    "engineering": 22,
-    "finance": 21,
-    "legal": 21,
-    "strategy": 25,
-    "economics": 21
+    "engineering": 22
    },
    "cost": 0.76,
    "costTotal": 801.72,
@@ -4539,12 +3841,7 @@
    "intelligence": 28,
    "scores": {
     "intelligence": 28,
-    "engineering": 34,
-    "finance": 39,
-    "legal": 35,
-    "strategy": 45,
-    "economics": 35,
-    "healthcare": 37
+    "engineering": 34
    },
    "cost": 0.58,
    "costTotal": 377.94,
@@ -4568,12 +3865,7 @@
    "intelligence": 28,
    "scores": {
     "intelligence": 28,
-    "engineering": 33,
-    "finance": 39,
-    "legal": 35,
-    "strategy": 44,
-    "economics": 36,
-    "healthcare": 36
+    "engineering": 33
    },
    "cost": 0.57,
    "costTotal": 391.7,
@@ -4595,12 +3887,7 @@
    "effortLabel": "Default",
    "effortOrder": 35,
    "intelligence": null,
-   "scores": {
-    "finance": 15,
-    "legal": 15,
-    "strategy": 7,
-    "economics": 15
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 51,
@@ -4644,12 +3931,7 @@
    "intelligence": 32,
    "scores": {
     "intelligence": 32,
-    "engineering": 38,
-    "finance": 42,
-    "legal": 36,
-    "strategy": 47,
-    "economics": 37,
-    "healthcare": 39
+    "engineering": 38
    },
    "cost": 5.01,
    "costTotal": 3495.62,
@@ -4673,12 +3955,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 28,
-    "finance": 31,
-    "legal": 28,
-    "strategy": 38,
-    "economics": 29,
-    "healthcare": 31
+    "engineering": 28
    },
    "cost": 1.57,
    "costTotal": 1218.55,
@@ -4702,12 +3979,7 @@
    "intelligence": 20,
    "scores": {
     "intelligence": 20,
-    "engineering": 28,
-    "finance": 36,
-    "legal": 33,
-    "strategy": 39,
-    "economics": 34,
-    "healthcare": 35
+    "engineering": 28
    },
    "cost": 3.53,
    "costTotal": 2391.84,
@@ -4731,12 +4003,7 @@
    "intelligence": 18,
    "scores": {
     "intelligence": 18,
-    "engineering": 22,
-    "finance": 29,
-    "legal": 26,
-    "strategy": 34,
-    "economics": 27,
-    "healthcare": 24
+    "engineering": 22
    },
    "cost": 2.51,
    "costTotal": 1877.91,
@@ -4760,12 +4027,7 @@
    "intelligence": 16,
    "scores": {
     "intelligence": 16,
-    "engineering": 21,
-    "finance": 28,
-    "legal": 27,
-    "strategy": 29,
-    "economics": 27,
-    "healthcare": 23
+    "engineering": 21
    },
    "cost": 1.91,
    "costTotal": 1460.07,
@@ -4789,12 +4051,7 @@
    "intelligence": 10,
    "scores": {
     "intelligence": 10,
-    "engineering": 17,
-    "finance": 22,
-    "legal": 22,
-    "strategy": 16,
-    "economics": 22,
-    "healthcare": 19
+    "engineering": 17
    },
    "cost": 4.63,
    "costTotal": 3232.04,
@@ -4818,11 +4075,7 @@
    "intelligence": 23,
    "scores": {
     "intelligence": 23,
-    "engineering": 30,
-    "finance": 30,
-    "legal": 28,
-    "strategy": 41,
-    "economics": 29
+    "engineering": 30
    },
    "cost": 1.77,
    "costTotal": 1401.88,
@@ -4846,11 +4099,7 @@
    "intelligence": 21,
    "scores": {
     "intelligence": 21,
-    "engineering": 29,
-    "finance": 28,
-    "legal": 26,
-    "strategy": 37,
-    "economics": 28
+    "engineering": 29
    },
    "cost": 0.85,
    "costTotal": 878.95,
@@ -4874,11 +4123,7 @@
    "intelligence": 13,
    "scores": {
     "intelligence": 13,
-    "engineering": 18,
-    "finance": 20,
-    "legal": 19,
-    "strategy": 28,
-    "economics": 19
+    "engineering": 18
    },
    "cost": 0.98,
    "costTotal": 771.03,
@@ -4902,12 +4147,7 @@
    "intelligence": 31,
    "scores": {
     "intelligence": 31,
-    "engineering": 37,
-    "finance": 48,
-    "legal": 43,
-    "strategy": 53,
-    "economics": 42,
-    "healthcare": 44
+    "engineering": 37
    },
    "cost": 6.26,
    "costTotal": 4187.47,
@@ -4952,11 +4192,7 @@
    "intelligence": 8,
    "scores": {
     "intelligence": 8,
-    "engineering": 18,
-    "finance": 19,
-    "legal": 17,
-    "strategy": 11,
-    "economics": 18
+    "engineering": 18
    },
    "cost": null,
    "costTotal": null,
@@ -4980,11 +4216,7 @@
    "intelligence": 9,
    "scores": {
     "intelligence": 9,
-    "engineering": 20,
-    "finance": 21,
-    "legal": 21,
-    "strategy": 13,
-    "economics": 22
+    "engineering": 20
    },
    "cost": null,
    "costTotal": null,
@@ -5006,13 +4238,7 @@
    "effortLabel": "Default",
    "effortOrder": 35,
    "intelligence": null,
-   "scores": {
-    "finance": 41,
-    "legal": 37,
-    "strategy": 44,
-    "economics": 37,
-    "healthcare": 39
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 41,
@@ -5077,12 +4303,7 @@
    "intelligence": 6,
    "scores": {
     "intelligence": 6,
-    "engineering": 15,
-    "finance": 15,
-    "legal": 14,
-    "strategy": 7,
-    "economics": 15,
-    "healthcare": 9
+    "engineering": 15
    },
    "cost": 0.24,
    "costTotal": 187.29,
@@ -5106,11 +4327,7 @@
    "intelligence": 6,
    "scores": {
     "intelligence": 6,
-    "engineering": 15,
-    "finance": 10,
-    "legal": 13,
-    "strategy": 10,
-    "economics": 12
+    "engineering": 15
    },
    "cost": 0.15,
    "costTotal": 170.33,
@@ -5134,11 +4351,7 @@
    "intelligence": 14,
    "scores": {
     "intelligence": 14,
-    "engineering": 24,
-    "finance": 28,
-    "legal": 25,
-    "strategy": 22,
-    "economics": 27
+    "engineering": 24
    },
    "cost": 1.33,
    "costTotal": 1039.04,
@@ -5160,9 +4373,7 @@
    "effortLabel": "Default",
    "effortOrder": 35,
    "intelligence": null,
-   "scores": {
-    "strategy": 10
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 188,
@@ -5269,11 +4480,7 @@
    "intelligence": 10,
    "scores": {
     "intelligence": 10,
-    "engineering": 19,
-    "finance": 20,
-    "legal": 19,
-    "strategy": 15,
-    "economics": 21
+    "engineering": 19
    },
    "cost": 0.0614,
    "costTotal": 92.32,
@@ -5297,12 +4504,7 @@
    "intelligence": 13,
    "scores": {
     "intelligence": 13,
-    "engineering": 23,
-    "finance": 24,
-    "legal": 22,
-    "strategy": 18,
-    "economics": 25,
-    "healthcare": 19
+    "engineering": 23
    },
    "cost": 0.2,
    "costTotal": 224.77,
@@ -5326,12 +4528,7 @@
    "intelligence": 44,
    "scores": {
     "intelligence": 44,
-    "engineering": 51,
-    "finance": 50,
-    "legal": 51,
-    "strategy": 54,
-    "economics": 50,
-    "healthcare": 47
+    "engineering": 51
    },
    "cost": 11.82,
    "costTotal": 9009.82,
@@ -5481,12 +4678,7 @@
    "intelligence": 12,
    "scores": {
     "intelligence": 12,
-    "engineering": 21,
-    "finance": 23,
-    "legal": 24,
-    "strategy": 21,
-    "economics": 22,
-    "healthcare": 20
+    "engineering": 21
    },
    "cost": 0.69,
    "costTotal": 653.82,
@@ -5531,12 +4723,7 @@
    "intelligence": 17,
    "scores": {
     "intelligence": 17,
-    "engineering": 23,
-    "finance": 28,
-    "legal": 28,
-    "strategy": 37,
-    "economics": 28,
-    "healthcare": 29
+    "engineering": 23
    },
    "cost": 2.37,
    "costTotal": 1763.52,
@@ -5560,12 +4747,7 @@
    "intelligence": 13,
    "scores": {
     "intelligence": 13,
-    "engineering": 22,
-    "finance": 23,
-    "legal": 23,
-    "strategy": 19,
-    "economics": 25,
-    "healthcare": 18
+    "engineering": 22
    },
    "cost": 1.35,
    "costTotal": 1236.66,
@@ -5589,11 +4771,7 @@
    "intelligence": 11,
    "scores": {
     "intelligence": 11,
-    "engineering": 20,
-    "finance": 22,
-    "legal": 22,
-    "strategy": 18,
-    "economics": 24
+    "engineering": 20
    },
    "cost": 0.62,
    "costTotal": 612.22,
@@ -5617,12 +4795,7 @@
    "intelligence": 24,
    "scores": {
     "intelligence": 24,
-    "engineering": 29,
-    "finance": 32,
-    "legal": 28,
-    "strategy": 41,
-    "economics": 33,
-    "healthcare": 32
+    "engineering": 29
    },
    "cost": 0.34,
    "costTotal": 345.56,
@@ -5646,12 +4819,7 @@
    "intelligence": 32,
    "scores": {
     "intelligence": 32,
-    "engineering": 37,
-    "finance": 35,
-    "legal": 32,
-    "strategy": 45,
-    "economics": 36,
-    "healthcare": 37
+    "engineering": 37
    },
    "cost": 3.87,
    "costTotal": 3366.83,
@@ -5715,13 +4883,7 @@
    "effortLabel": "Xhigh",
    "effortOrder": 50,
    "intelligence": null,
-   "scores": {
-    "finance": 31,
-    "legal": 31,
-    "strategy": 40,
-    "economics": 34,
-    "healthcare": 33
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 89,
@@ -5784,13 +4946,7 @@
    "effortLabel": "High",
    "effortOrder": 40,
    "intelligence": null,
-   "scores": {
-    "finance": 29,
-    "legal": 28,
-    "strategy": 36,
-    "economics": 30,
-    "healthcare": 30
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 88,
@@ -5853,13 +5009,7 @@
    "effortLabel": "Medium",
    "effortOrder": 25,
    "intelligence": null,
-   "scores": {
-    "finance": 23,
-    "legal": 24,
-    "strategy": 30,
-    "economics": 25,
-    "healthcare": 26
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 91,
@@ -5964,13 +5114,7 @@
    "effortLabel": "Low",
    "effortOrder": 15,
    "intelligence": null,
-   "scores": {
-    "finance": 23,
-    "legal": 22,
-    "strategy": 28,
-    "economics": 25,
-    "healthcare": 24
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 89,
@@ -6012,13 +5156,7 @@
    "effortLabel": "Non-reasoning",
    "effortOrder": 0,
    "intelligence": null,
-   "scores": {
-    "finance": 16,
-    "legal": 15,
-    "strategy": 19,
-    "economics": 18,
-    "healthcare": 17
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 93,
@@ -6270,13 +5408,7 @@
    "effortLabel": "Max",
    "effortOrder": 60,
    "intelligence": null,
-   "scores": {
-    "finance": 32,
-    "legal": 29,
-    "strategy": 30,
-    "economics": 32,
-    "healthcare": 29
-   },
+   "scores": {},
    "cost": null,
    "costTotal": null,
    "speed": 63,
@@ -6362,12 +5494,7 @@
    "intelligence": 3,
    "scores": {
     "intelligence": 3,
-    "engineering": 10,
-    "finance": 9,
-    "legal": 8,
-    "strategy": 6,
-    "economics": 10,
-    "healthcare": 6
+    "engineering": 10
    },
    "cost": 0,
    "costTotal": 0,
@@ -6391,12 +5518,7 @@
    "intelligence": 12,
    "scores": {
     "intelligence": 12,
-    "engineering": 23,
-    "finance": 24,
-    "legal": 23,
-    "strategy": 15,
-    "economics": 24,
-    "healthcare": 18
+    "engineering": 23
    },
    "cost": 2.5,
    "costTotal": 1712.56,
@@ -6420,12 +5542,7 @@
    "intelligence": 19,
    "scores": {
     "intelligence": 19,
-    "engineering": 26,
-    "finance": 25,
-    "legal": 24,
-    "strategy": 28,
-    "economics": 27,
-    "healthcare": 22
+    "engineering": 26
    },
    "cost": 1.29,
    "costTotal": 883.19,
@@ -6512,12 +5629,7 @@
    "intelligence": 6,
    "scores": {
     "intelligence": 6,
-    "engineering": 16,
-    "finance": 17,
-    "legal": 16,
-    "strategy": 7,
-    "economics": 17,
-    "healthcare": 11
+    "engineering": 16
    },
    "cost": 0,
    "costTotal": 0,
@@ -6730,12 +5842,7 @@
    "intelligence": 5,
    "scores": {
     "intelligence": 5,
-    "engineering": 12,
-    "finance": 11,
-    "legal": 10,
-    "strategy": 9,
-    "economics": 12,
-    "healthcare": 11
+    "engineering": 12
    },
    "cost": 1.04,
    "costTotal": 1103.02,
@@ -7368,11 +6475,7 @@
    "intelligence": 5,
    "scores": {
     "intelligence": 5,
-    "engineering": 13,
-    "finance": 14,
-    "legal": 13,
-    "strategy": 6,
-    "economics": 14
+    "engineering": 13
    },
    "cost": null,
    "costTotal": null,
@@ -7417,11 +6520,7 @@
    "intelligence": 4,
    "scores": {
     "intelligence": 4,
-    "engineering": 11,
-    "finance": 7,
-    "legal": 7,
-    "strategy": 5,
-    "economics": 8
+    "engineering": 11
    },
    "cost": 0.16,
    "costTotal": 162.69,
@@ -7445,11 +6544,7 @@
    "intelligence": 4,
    "scores": {
     "intelligence": 4,
-    "engineering": 12,
-    "finance": 8,
-    "legal": 7,
-    "strategy": 7,
-    "economics": 10
+    "engineering": 12
    },
    "cost": null,
    "costTotal": null,
@@ -7725,12 +6820,7 @@
    "intelligence": 4,
    "scores": {
     "intelligence": 4,
-    "engineering": 13,
-    "finance": 12,
-    "legal": 12,
-    "strategy": 7,
-    "economics": 12,
-    "healthcare": 9
+    "engineering": 13
    },
    "cost": 0.0399,
    "costTotal": 43.43,
@@ -7754,11 +6844,7 @@
    "intelligence": 2,
    "scores": {
     "intelligence": 2,
-    "engineering": 6,
-    "finance": 4,
-    "legal": 5,
-    "strategy": 3,
-    "economics": 5
+    "engineering": 6
    },
    "cost": null,
    "costTotal": null,
@@ -7971,12 +7057,7 @@
    "intelligence": 6,
    "scores": {
     "intelligence": 6,
-    "engineering": 15,
-    "finance": 12,
-    "legal": 15,
-    "strategy": 10,
-    "economics": 14,
-    "healthcare": 11
+    "engineering": 15
    },
    "cost": 0.21,
    "costTotal": 236.52,
@@ -9386,12 +8467,7 @@
    "intelligence": 7,
    "scores": {
     "intelligence": 7,
-    "engineering": 17,
-    "finance": 19,
-    "legal": 18,
-    "strategy": 11,
-    "economics": 19,
-    "healthcare": 12
+    "engineering": 17
    },
    "cost": 0.53,
    "costTotal": 541.07,
@@ -10297,12 +9373,7 @@
    "intelligence": 4,
    "scores": {
     "intelligence": 4,
-    "engineering": 11,
-    "finance": 8,
-    "legal": 8,
-    "strategy": 6,
-    "economics": 9,
-    "healthcare": 6
+    "engineering": 11
    },
    "cost": 0.35,
    "costTotal": 264.99,

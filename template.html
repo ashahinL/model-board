@@ -191,11 +191,7 @@ const LAB_COLORS = {
   zai: ['#8e7318', '#ecd36e'], deepseek: ['#157d83', '#52cdd2'], xiaomi: ['#b85212', '#ff8b45'],
   stepfun: ['#008c83', '#00f5e7'], inclusionai: ['#2d72a0', '#73bff1'], reflection: ['#486d30', '#a8cd79'],
 };
-const SCORE_LABELS = {
-  intelligence: 'Intelligence index', coding: 'Coding index', agentic: 'Agentic index',
-  engineering: 'Engineering index', finance: 'Finance index', legal: 'Legal index',
-  strategy: 'Strategy index', economics: 'Economics index', healthcare: 'Healthcare index',
-};
+const SCORE_LABELS = { intelligence: 'Intelligence index', engineering: 'Engineering index' };
 const METRICS = {
   cost: { label: 'Cost per task', unit: 'USD', better: 'lower', log: true },
   costTotal: { label: 'Total cost', unit: 'USD, full index run', better: 'lower', log: true },
@@ -241,7 +237,7 @@ const OTHER = ALL_FAMS.filter((f) => !LISTED.has(f.id));
 const SCORE_COUNTS = {};
 for (const m of DATA.models) for (const k of Object.keys(m.scores)) SCORE_COUNTS[k] = (SCORE_COUNTS[k] || 0) + 1;
 const SCORE_KEYS = Object.keys(SCORE_LABELS).filter((k) => (SCORE_COUNTS[k] || 0) >= 5);
-const HAS_CODING = (SCORE_COUNTS.coding || 0) >= 5;
+const HAS_ENGINEERING = SCORE_KEYS.includes('engineering');
 
 const shade = new Map();
 {
@@ -682,15 +678,13 @@ const redrawAllCharts = () => CHARTS.forEach(drawCanvas);
 function renderHeader() {
   const hasHl = view.highlights.length > 0;
   $('#tabs').innerHTML = CHARTS.map((c, i) => `${i === 2 ? '<span class="tab-divider" aria-hidden="true"></span>' : ''}<button data-act="goto" data-chart="${c.id}" class="${view.active === c.id ? 'active' : ''}" ${view.active === c.id ? 'aria-current="true"' : ''}>${esc(c.label)}</button>`).join('');
-  const codeOn = state.score === 'coding';
+  const engOn = state.score === 'engineering';
   $('#actions').innerHTML = `
-    <button class="pareto-toggle code-toggle desktop-only" data-act="code" aria-pressed="${codeOn}" ${HAS_CODING ? '' : 'disabled'} title="${HAS_CODING ? 'Score models on the coding index only.' : 'The Artificial Analysis free API returns no coding scores, so this is unavailable.'}">${checkbox(codeOn)}Code only</button>
+    <button class="pareto-toggle code-toggle desktop-only" data-act="engineering" aria-pressed="${engOn}" ${HAS_ENGINEERING ? '' : 'disabled'} title="${HAS_ENGINEERING ? 'Score models on the Artificial Analysis engineering index instead of the intelligence index.' : 'No engineering scores in this data.'}">${checkbox(engOn)}Engineering</button>
     <button class="icon-button" data-act="theme" aria-label="Switch theme" title="Switch to ${state.theme === 'dark' ? 'light' : 'dark'} mode">${state.theme === 'dark' ? ICON.sun : ICON.moon}</button>
     <button class="icon-button desktop-only" data-act="png" aria-label="Download PNG" title="Download PNG">${ICON.download}</button>
     <details class="chart-settings desktop-only" id="settings"><summary aria-label="Chart settings" title="Chart settings">${ICON.settings}</summary>
       <div class="settings-popover" aria-label="Chart settings">
-        <span class="control-label">Score</span>
-        <select class="score-select" data-act="score" aria-label="Score">${SCORE_KEYS.map((k) => `<option value="${k}" ${state.score === k ? 'selected' : ''}>${SCORE_LABELS[k]} (${SCORE_COUNTS[k]})</option>`).join('')}</select>
         <span class="control-label">2D charts</span>
         <button class="check-button" data-act="labels" aria-pressed="${state.labels}">${checkbox(state.labels)}Labels</button>
         <span class="control-label">Bar charts</span>
@@ -786,7 +780,7 @@ function handleAction(el) {
     case 'goto': { const s = document.getElementById(chart); view.active = chart; history.replaceState(null, '', '#' + chart); s?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); renderHeader(); return; }
     case 'theme': setTheme(state.theme === 'dark' ? 'light' : 'dark'); refreshAll(); return;
     case 'png': downloadPng(); return;
-    case 'code': state.score = state.score === 'coding' ? 'intelligence' : 'coding'; buildRows(); refreshAll(); return;
+    case 'engineering': state.score = state.score === 'engineering' ? 'intelligence' : 'engineering'; buildRows(); refreshAll(); return;
     case 'labels': state.labels = !state.labels; refreshAll(); return;
     case 'grouped': state.grouped = !state.grouped; refreshAll(); return;
     case 'sort': state.sort = state.sort === 'desc' ? 'asc' : 'desc'; refreshAll(); return;
@@ -924,7 +918,6 @@ function bind() {
     if (lbl) toggleHighlight(lbl.dataset.fam);
   });
   root.addEventListener('change', (e) => {
-    if (e.target.dataset.act === 'score') { state.score = e.target.value; buildRows(); refreshAll(); }
     if (e.target.dataset.act === 'layout') useLayout(e.target.value);
   });
   root.addEventListener('input', (e) => {

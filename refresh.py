@@ -49,14 +49,7 @@ OLDER_DAYS = 365
 
 SCORE_KEYS = {
     "intelligence": "artificial_analysis_intelligence_index",
-    "coding": "artificial_analysis_coding_index",
-    "agentic": "artificial_analysis_agentic_index",
     "engineering": "artificial_analysis_engineering_index",
-    "finance": "artificial_analysis_finance_and_accounting_index",
-    "legal": "artificial_analysis_legal_index",
-    "strategy": "artificial_analysis_strategy_and_ops_index",
-    "economics": "artificial_analysis_economics_index",
-    "healthcare": "artificial_analysis_healthcare_and_medical_index",
 }
 
 
