@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Board</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#141418;--line:#26262c;--text:#ececf0;--muted:#8d8d98;--accent:#7cc4ff;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f6f6f8;--panel:#fff;--line:#dcdce2;--text:#16161a;--muted:#6a6a76;--accent:#1b6fd1;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 48px}
+h1{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin:0 0 16px}
+.sub a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+input[type=search]{min-width:220px}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:16px}
+.chart-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;color:var(--muted);font-size:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;display:none;z-index:5;max-width:260px}
+#tip b{display:block;margin-bottom:2px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--panel);cursor:pointer;color:var(--muted);font-weight:600;user-select:none}
+th.sorted{color:var(--text)}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){text-align:left}
+td.na{color:var(--muted)}
+.count{color:var(--muted);margin:0 0 8px}
+footer{margin-top:20px;color:var(--muted);font-size:12px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Model Board</h1>
+<p class="sub" id="sub"></p>
+
+<div class="bar">
+  <input type="search" id="q" placeholder="Search model or lab">
+  <select id="lab"></select>
+  <label class="chk"><input type="checkbox" id="scored" checked> Only models with an intelligence score</label>
+</div>
+
+<div class="card">
+  <div class="chart-head">
+    <label>Intelligence vs
+      <select id="xaxis">
+        <option value="cost">Cost to run the benchmark ($)</option>
+        <option value="priceOut">Output price ($ / 1M tokens)</option>
+        <option value="speed">Speed (tokens / sec)</option>
+        <option value="ttft">Time to first token (s)</option>
+        <option value="released">Release date</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="log" checked> Log scale</label>
+    <label class="chk"><input type="checkbox" id="frontier" checked> Best-value line</label>
+  </div>
+  <svg id="chart" viewBox="0 0 960 460" role="img" aria-label="Scatter chart of intelligence score"></svg>
+  <div class="legend" id="legend"></div>
+</div>
+
+<p class="count" id="count"></p>
+<div class="tablewrap"><table id="table"></table></div>
+
+<footer>Data: <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer">Artificial Analysis</a>. Scores, prices and speeds belong to them. Missing cells mean they have no value for that model.</footer>
+</main>
+<div id="tip"></div>
+
+<script>
+const DATA = __DATA__;
+const COLS = [
+  {k:"name", t:"Model", get:m=>m.name},
+  {k:"variant", t:"Variant", get:m=>m.variant},
+  {k:"lab", t:"Lab", get:m=>m.lab},
+  {k:"released", t:"Released", get:m=>m.released, f:v=>v},
+  {k:"intelligence", t:"Intelligence", f:v=>v.toFixed(1)},
+  {k:"coding", t:"Coding", f:v=>v.toFixed(1)},
+  {k:"agentic", t:"Agentic", f:v=>v.toFixed(1)},
+  {k:"cost", t:"Cost to run", f:money},
+  {k:"costPerTask", t:"Cost / task", f:money},
+  {k:"priceIn", t:"Input $/1M", f:money},
+  {k:"priceOut", t:"Output $/1M", f:money},
+  {k:"speed", t:"Tokens/sec", f:v=>v.toFixed(0)},
+  {k:"ttft", t:"TTFT (s)", f:v=>v.toFixed(1)}
+];
+const XOPTS = {
+  cost:{t:"Cost to run ($)", lowerBetter:true, f:money},
+  priceOut:{t:"Output price ($ / 1M tokens)", lowerBetter:true, f:money},
+  speed:{t:"Tokens / sec", lowerBetter:false, f:v=>v.toFixed(0)},
+  ttft:{t:"Time to first token (s)", lowerBetter:true, f:v=>v.toFixed(1)},
+  released:{t:"Release date", lowerBetter:false, f:v=>new Date(v).toISOString().slice(0,10), date:true}
+};
+const PALETTE = ["#7cc4ff","#ffb454","#7bd88f","#ff7b9c","#c09bff","#5fd7d0","#e6d36a","#ff9d6c"];
+const state = {q:"", lab:"", scored:true, sort:"intelligence", dir:-1, x:"cost", log:true, frontier:true};
+const $ = id => document.getElementById(id);
+
+function money(v){ return v >= 100 ? "$" + Math.round(v).toLocaleString() : v >= 1 ? "$" + v.toFixed(2) : "$" + v.toFixed(3); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function val(m, k){ const c = COLS.find(c => c.k === k); return c && c.get ? c.get(m) : m[k]; }
+
+const labCounts = {};
+DATA.models.forEach(m => { if (m.intelligence != null) labCounts[m.lab] = (labCounts[m.lab] || 0) + 1; });
+const topLabs = Object.entries(labCounts).sort((a,b) => b[1]-a[1]).slice(0, PALETTE.length).map(e => e[0]);
+const colorOf = lab => { const i = topLabs.indexOf(lab); return i < 0 ? "#8d8d98" : PALETTE[i]; };
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return DATA.models.filter(m =>
+    (!state.scored || m.intelligence != null) &&
+    (!state.lab || m.lab === state.lab) &&
+    (!q || (m.name + " " + m.variant + " " + m.lab).toLowerCase().includes(q)));
+}
+
+function sorted(rows){
+  const k = state.sort, d = state.dir;
+  return rows.slice().sort((a,b) => {
+    const x = val(a,k), y = val(b,k);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (x < y ? -1 : x > y ? 1 : 0) * d;
+  });
+}
+
+function renderTable(rows){
+  const head = "<thead><tr>" + COLS.map(c =>
+    `<th data-k="${c.k}" class="${c.k===state.sort?"sorted":""}">${esc(c.t)}${c.k===state.sort?(state.dir<0?" ↓":" ↑"):""}</th>`).join("") + "</tr></thead>";
+  const body = "<tbody>" + sorted(rows).slice(0, 400).map(m => "<tr>" + COLS.map(c => {
+    const v = val(m, c.k);
+    if (v == null) return '<td class="na">–</td>';
+    return `<td>${esc(c.f ? c.f(v) : v)}</td>`;
+  }).join("") + "</tr>").join("") + "</tbody>";
+  $("table").innerHTML = head + body;
+  $("count").textContent = rows.length > 400 ? `Showing the first 400 of ${rows.length} models. Use search or filters to narrow.` : `${rows.length} models`;
+}
+
+function ticks(min, max, log, date){
+  if (log){
+    const out = [];
+    for (let p = Math.floor(Math.log10(min)); p <= Math.ceil(Math.log10(max)); p++) out.push(Math.pow(10, p));
+    return out;
+  }
+  const n = 6;
+  return Array.from({length:n}, (_, i) => min + (max - min) * i / (n - 1));
+}
+
+function renderChart(rows){
+  const svg = $("chart"), opt = XOPTS[state.x];
+  const pts = rows.map(m => {
+    let x = m[state.x];
+    if (opt.date && x) x = Date.parse(x);
+    return {m, x, y:m.intelligence};
+  }).filter(p => p.x != null && p.y != null && !(state.log && !opt.date && p.x <= 0));
+  if (!pts.length){ svg.innerHTML = '<text x="480" y="230" text-anchor="middle" fill="currentColor">No models with both values.</text>'; return; }
+  const W = 960, H = 460, L = 56, R = 16, T = 12, B = 40;
+  const useLog = state.log && !opt.date;
+  const tx = v => useLog ? Math.log10(v) : v;
+  let xmin = Math.min(...pts.map(p => p.x)), xmax = Math.max(...pts.map(p => p.x));
+  if (xmin === xmax){ xmin *= 0.9; xmax *= 1.1; if (xmin === xmax){ xmin -= 1; xmax += 1; } }
+  const ymin = Math.max(0, Math.floor(Math.min(...pts.map(p => p.y)) / 5) * 5);
+  const ymax = Math.ceil(Math.max(...pts.map(p => p.y)) / 5) * 5 || 5;
+  const sx = v => L + (tx(v) - tx(xmin)) / ((tx(xmax) - tx(xmin)) || 1) * (W - L - R);
+  const sy = v => T + (1 - (v - ymin) / ((ymax - ymin) || 1)) * (H - T - B);
+  let g = "";
+  const yStep = (ymax - ymin) > 40 ? 10 : 5;
+  for (let v = ymin; v <= ymax; v += yStep)
+    g += `<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L-8}" y="${sy(v)+4}" text-anchor="end" fill="var(--muted)" font-size="11">${v}</text>`;
+  ticks(xmin, xmax, useLog).forEach(v => {
+    if (v < xmin * 0.999 || v > xmax * 1.001) return;
+    g += `<line y1="${T}" y2="${H-B}" x1="${sx(v)}" x2="${sx(v)}" stroke="var(--line)"/><text x="${sx(v)}" y="${H-B+16}" text-anchor="middle" fill="var(--muted)" font-size="11">${esc(opt.f(v))}</text>`;
+  });
+  g += `<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" fill="var(--muted)" font-size="12">${esc(opt.t)}${useLog?" (log)":""}</text>`;
+  g += `<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" fill="var(--muted)" font-size="12">Intelligence index</text>`;
+  if (state.frontier && !opt.date){
+    const order = pts.slice().sort((a,b) => opt.lowerBetter ? a.x - b.x : b.x - a.x);
+    let best = -Infinity; const line = [];
+    order.forEach(p => { if (p.y > best){ best = p.y; line.push(p); } });
+    if (line.length > 1)
+      g += `<polyline fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" points="${line.map(p => sx(p.x)+","+sy(p.y)).join(" ")}"/>`;
+  }
+  pts.forEach((p, i) => {
+    g += `<circle data-i="${i}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="4.5" fill="${colorOf(p.m.lab)}" fill-opacity=".8" stroke="var(--bg)"/>`;
+  });
+  svg.innerHTML = g;
+  svg.onmousemove = e => {
+    const c = e.target.closest("circle");
+    const tip = $("tip");
+    if (!c){ tip.style.display = "none"; return; }
+    const p = pts[+c.dataset.i], m = p.m;
+    tip.innerHTML = `<b>${esc(m.name)} (${esc(m.variant)})</b>${esc(m.lab)}<br>Intelligence ${m.intelligence.toFixed(1)}<br>${esc(opt.t)}: ${esc(opt.f(p.x))}`;
+    tip.style.display = "block";
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - 280) + "px";
+    tip.style.top = (e.clientY + 14) + "px";
+  };
+  svg.onmouseleave = () => { $("tip").style.display = "none"; };
+}
+
+function render(){
+  const rows = filtered();
+  renderTable(rows);
+  renderChart(rows);
+}
+
+function init(){
+  const when = new Date(DATA.fetchedAt);
+  $("sub").innerHTML = `Updated ${esc(when.toLocaleString())}. Run <code>python3 refresh.py</code> to update.`;
+  const labs = [...new Set(DATA.models.map(m => m.lab))].sort((a,b) => a.localeCompare(b));
+  $("lab").innerHTML = '<option value="">All labs</option>' + labs.map(l => `<option>${esc(l)}</option>`).join("");
+  $("legend").innerHTML = topLabs.map(l => `<span><i style="background:${colorOf(l)}"></i>${esc(l)}</span>`).join("") + '<span><i style="background:#8d8d98"></i>Other labs</span>';
+  $("q").oninput = e => { state.q = e.target.value; render(); };
+  $("lab").onchange = e => { state.lab = e.target.value; render(); };
+  $("scored").onchange = e => { state.scored = e.target.checked; render(); };
+  $("xaxis").onchange = e => { state.x = e.target.value; render(); };
+  $("log").onchange = e => { state.log = e.target.checked; render(); };
+  $("frontier").onchange = e => { state.frontier = e.target.checked; render(); };
+  $("table").onclick = e => {
+    const th = e.target.closest("th");
+    if (!th) return;
+    const k = th.dataset.k;
+    if (state.sort === k) state.dir = -state.dir;
+    else { state.sort = k; state.dir = ["name","variant","lab"].includes(k) ? 1 : -1; }
+    render();
+  };
+  render();
+}
+init();
+</script>
+</body>
+</html>
