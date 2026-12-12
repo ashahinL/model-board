@@ -11,7 +11,7 @@ FULL = {
     "slug": "gpt-6-3-astra-max",
     "release_date": "2026-12-11",
     "model_creator": {"name": "OpenAI"},
-    "evaluations": {"artificial_analysis_intelligence_index": 64, "artificial_analysis_coding_index": None},
+    "evaluations": {"artificial_analysis_intelligence_index": 64},
     "artificial_analysis_intelligence_index_cost": {"total_cost": 5799.8, "cost_per_task": {"total_cost": 6.13}},
     "pricing": {"price_1m_input_tokens": 8, "price_1m_output_tokens": 40},
     "performance": {"median_output_tokens_per_second": None},
@@ -29,7 +29,6 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual((m["name"], m["variant"], m["lab"]), ("GPT-6.3 Astra", "Max", "OpenAI"))
         self.assertEqual((m["intelligence"], m["cost"], m["costPerTask"]), (64, 5799.8, 6.13))
         self.assertEqual((m["priceOut"], m["speed"], m["ttft"]), (40, 171, 10.16))
-        self.assertIsNone(m["coding"])
 
     def test_record_with_every_field_null(self):
         m = refresh.normalize(EMPTY)

@@ -84,8 +84,6 @@ def normalize(m):
         "lab": creator.get("name") or "Unknown",
         "released": m.get("release_date"),
         "intelligence": num(ev.get("artificial_analysis_intelligence_index")),
-        "coding": num(ev.get("artificial_analysis_coding_index")),
-        "agentic": num(ev.get("artificial_analysis_agentic_index")),
         "cost": num(cost.get("total_cost")),
         "costPerTask": num((cost.get("cost_per_task") or {}).get("total_cost")),
         "priceIn": num(price.get("price_1m_input_tokens")),
