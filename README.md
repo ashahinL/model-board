@@ -28,3 +28,7 @@ The free API has no tokens per task, time per task, coding index, context window
 All model data comes from [Artificial Analysis](https://artificialanalysis.ai/) through their free API. Their [Terms of Use and Data Platform Terms](https://artificialanalysis.ai/api-reference) apply. The snapshot in `data/models.json` belongs to them.
 
 Frontier and Notable lists are picked automatically in `refresh.py` (top families per big lab released in the last 150 days, then the best recent models from other labs).
+
+## Layouts
+
+The sidebar starts with the top 15 model families by intelligence score. This list is recalculated every time you run `refresh.py`. Use **Save** to store the current models and view settings under a name in your browser, then pick the name from the dropdown to bring the view back. **Link** copies a `?models=...` link to the current view.

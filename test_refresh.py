@@ -74,16 +74,18 @@ class GroupTests(unittest.TestCase):
     def payload(self, items):
         return refresh.build_payload(items)
 
-    def test_frontier_takes_top_three_recent_families_per_lab(self):
-        items = [raw(f"GPT {i}", index=40 + i) for i in range(5)]
-        items.append(raw("GPT Ancient", index=99, released="2025-01-01"))
-        groups = self.payload(items)["groups"]
-        self.assertEqual([g["family"] for g in groups["frontier"]], ["gpt-4", "gpt-3", "gpt-2"])
+    def test_frontier_is_top_families_by_score_from_any_lab_and_any_date(self):
+        items = [raw(f"GPT {i}", index=40 + i) for i in range(12)]
+        items += [raw("Kimi A", lab="Kimi", index=90), raw("GPT Ancient", index=95, released="2025-01-01")]
+        items += [raw("Low A", lab="Kimi", index=1), raw("Low B", lab="Kimi", index=2)]
+        ids = [g["family"] for g in self.payload(items)["groups"]["frontier"]]
+        self.assertEqual(len(ids), 15)
+        self.assertEqual(ids[:3], ["gpt-ancient", "kimi-a", "gpt-11"])
+        self.assertEqual(ids[-1], "low-b")
 
-    def test_notable_skips_frontier_labs_and_picks_best_first(self):
-        items = [raw("GPT 1"), raw("Kimi A", lab="Kimi", index=30), raw("Kimi B", lab="Kimi", index=45)]
-        groups = self.payload(items)["groups"]
-        self.assertEqual(groups["notable"], ["kimi-b", "kimi-a"])
+    def test_family_counts_once_using_its_best_variant(self):
+        items = [raw("GPT X (Low)", index=30), raw("GPT X (High)", index=70), raw("Kimi A", lab="Kimi", index=50)]
+        self.assertEqual([g["family"] for g in self.payload(items)["groups"]["frontier"]], ["gpt-x", "kimi-a"])
 
     def test_models_without_any_data_are_dropped(self):
         items = [raw("Has Data"), {"id": "x", "name": "Empty", "evaluations": None, "pricing": None,
@@ -97,7 +99,7 @@ class GroupTests(unittest.TestCase):
         self.assertEqual(flags, {"New": False, "Old": True})
 
     def test_empty_input_gives_empty_groups(self):
-        self.assertEqual(self.payload([])["groups"], {"frontier": [], "notable": []})
+        self.assertEqual(self.payload([])["groups"], {"frontier": []})
 
 
 class BuildHtmlTests(unittest.TestCase):

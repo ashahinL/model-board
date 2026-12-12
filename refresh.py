@@ -44,10 +44,7 @@ LAB_IDS = {
     "inclusionai": "inclusionai",
     "reflection": "reflection",
 }
-FRONTIER_LABS = ["openai", "anthropic", "google", "xai", "meta"]
-FRONTIER_PER_LAB = 3
-NOTABLE_COUNT = 6
-RECENT_DAYS = 150
+FRONTIER_COUNT = 15
 OLDER_DAYS = 365
 
 SCORE_KEYS = {
@@ -204,16 +201,9 @@ def family_summaries(models):
 
 
 def build_groups(models):
-    """Pick the Frontier and Notable lists and give each frontier family a size tier."""
-    dates = [d for d in (parse_date(m["released"]) for m in models) if d]
-    if not dates:
-        return {"frontier": [], "notable": []}
-    cutoff = (max(dates) - timedelta(days=RECENT_DAYS)).strftime("%Y-%m-%d")
-    fams = [f for f in family_summaries(models).values() if f["best"] is not None and f["released"] >= cutoff]
-    frontier = []
-    for lab in FRONTIER_LABS:
-        best = sorted((f for f in fams if f["lab"] == lab), key=lambda f: -f["best"])[:FRONTIER_PER_LAB]
-        frontier += best
+    """Pick the top families by best score as the Frontier and give each a price tier."""
+    fams = [f for f in family_summaries(models).values() if f["best"] is not None]
+    frontier = sorted(fams, key=lambda f: (-f["best"], f["id"]))[:FRONTIER_COUNT]
     priced = sorted(f["price"] for f in frontier if f["price"] is not None)
 
     def tier(f):
@@ -222,15 +212,7 @@ def build_groups(models):
         rank = priced.index(f["price"]) / len(priced)
         return "Small" if rank < 1 / 3 else "Medium" if rank < 2 / 3 else "Large"
 
-    taken = {f["id"] for f in frontier}
-    notable = sorted(
-        (f for f in fams if f["lab"] not in FRONTIER_LABS and f["id"] not in taken),
-        key=lambda f: -f["best"],
-    )[:NOTABLE_COUNT]
-    return {
-        "frontier": [{"family": f["id"], "tier": tier(f)} for f in frontier],
-        "notable": [f["id"] for f in notable],
-    }
+    return {"frontier": [{"family": f["id"], "tier": tier(f)} for f in frontier]}
 
 
 def build_payload(raw):

@@ -48,6 +48,10 @@ h2,h3{margin:0}
 .selection.checked{background:var(--accent);border-color:var(--accent)}
 .selection svg{width:10px;height:10px}
 .text-button{color:var(--accent);font-size:12px}
+.layout-bar{display:flex;gap:6px;align-items:center}
+.layout-bar .score-select{flex:1;min-width:0;width:auto}
+.layout-bar button{padding:5px 7px;border:1px solid var(--line-2);border-radius:5px;color:var(--fg-2);font-size:11.5px;white-space:nowrap}
+.layout-bar button:hover{color:var(--fg);background:var(--hover)}
 .score-select{width:100%;padding:6px 8px;color:var(--fg);background:var(--bg);border:1px solid var(--line-2);border-radius:5px;font-size:12px}
 .pareto-toggle{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:var(--fg);white-space:nowrap;font-size:12px}
 .pareto-toggle[aria-pressed=true],.pareto-toggle:hover{color:var(--accent)}
@@ -212,6 +216,7 @@ const CHARTS = [
 const EFFORT_SHORT = { none: 'N', minimal: 'Mi', low: 'L', medium: 'M', reasoning: 'R', high: 'H', xhigh: 'X', max: 'Mx', persistent: 'P', default: 'D' };
 
 const STORE_KEY = 'model-board:v2';
+const LAYOUTS_KEY = 'model-board:layouts';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -227,9 +232,8 @@ for (const m of DATA.models) {
   if (!m.older) f.older = false;
 }
 const FRONTIER = DATA.groups.frontier.filter((g) => FAMS.has(g.family));
-const NOTABLE = DATA.groups.notable.filter((id) => FAMS.has(id));
 const TIER_OF = new Map(FRONTIER.map((g) => [g.family, g.tier]));
-const LISTED = new Set([...FRONTIER.map((g) => g.family), ...NOTABLE]);
+const LISTED = new Set(FRONTIER.map((g) => g.family));
 const LAB_RANK = (lab) => { const i = LAB_ORDER.indexOf(lab); return i < 0 ? LAB_ORDER.length : i; };
 const SORT_FAM = (a, b) => LAB_RANK(a.lab) - LAB_RANK(b.lab) || a.labName.localeCompare(b.labName) || b.released.localeCompare(a.released) || a.name.localeCompare(b.name, 'en', { numeric: true });
 const ALL_FAMS = [...FAMS.values()].sort(SORT_FAM);
@@ -242,7 +246,7 @@ const HAS_CODING = (SCORE_COUNTS.coding || 0) >= 5;
 const shade = new Map();
 {
   const perLab = new Map();
-  for (const id of [...FRONTIER.map((g) => g.family), ...NOTABLE]) {
+  for (const id of LISTED) {
     const lab = FAMS.get(id).lab;
     const n = perLab.get(lab) || 0;
     shade.set(id, n);
@@ -253,7 +257,7 @@ const shade = new Map();
 /* ---------- state ---------- */
 const defaults = () => ({
   theme: matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark',
-  selected: FRONTIER.map((g) => g.family),
+  selected: [...LISTED],
   excluded: ['none'],
   score: 'intelligence',
   log: {}, scatter: {},
@@ -262,13 +266,82 @@ const defaults = () => ({
 let state = defaults();
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-  if (saved && typeof saved === 'object') state = { ...state, ...saved };
+  if (saved && typeof saved === 'object') { delete saved.selected; state = { ...state, ...saved }; }
 } catch (e) { /* ignore broken storage */ }
+const view = { search: '', showAll: false, older: false, sheet: false, highlights: [], active: CHARTS[0].id, layout: null };
+
+/* ---------- layouts ---------- */
+const LAYOUT_KEYS = ['selected', 'excluded', 'score', 'log', 'scatter', 'frontier', 'labels', 'grouped', 'sort', 'theme'];
+const layoutOf = (st) => Object.fromEntries(LAYOUT_KEYS.map((k) => [k, st[k]]));
+function applyLayout(l) {
+  const base = defaults();
+  delete base.theme;
+  state = { ...state, ...layoutOf({ ...base, theme: state.theme }), ...l };
+  state.selected = (Array.isArray(state.selected) ? state.selected : []).filter((id) => FAMS.has(id));
+  if (!SCORE_KEYS.includes(state.score)) state.score = 'intelligence';
+}
+function layoutQuery(l) {
+  const d = defaults(), p = new URLSearchParams();
+  const keysWith = (o, v) => Object.keys(o || {}).filter((k) => o[k] === v).join(',');
+  p.set('models', l.selected.join(','));
+  if (l.excluded.join() !== d.excluded.join()) p.set('hide', l.excluded.join(','));
+  if (l.score !== d.score) p.set('score', l.score);
+  if (keysWith(l.log, true)) p.set('log', keysWith(l.log, true));
+  if (keysWith(l.log, false)) p.set('linear', keysWith(l.log, false));
+  if (keysWith(l.scatter, true)) p.set('scatter', keysWith(l.scatter, true));
+  if (l.frontier !== d.frontier) p.set('pareto', l.frontier ? '1' : '0');
+  if (l.labels !== d.labels) p.set('labels', l.labels ? '1' : '0');
+  if (l.grouped !== d.grouped) p.set('grouped', l.grouped ? '1' : '0');
+  if (l.sort !== d.sort) p.set('sort', l.sort);
+  p.set('theme', l.theme);
+  return p.toString().replace(/%2C/g, ',');
+}
+function layoutFromQuery(query) {
+  const p = new URLSearchParams(query);
+  if (!p.has('models')) return null;
+  const list = (k) => (p.get(k) || '').split(',').filter(Boolean);
+  const flag = (k) => p.get(k) === '1';
+  const l = { selected: list('models'), log: {}, scatter: {} };
+  list('log').forEach((id) => { l.log[id] = true; });
+  list('linear').forEach((id) => { l.log[id] = false; });
+  list('scatter').forEach((id) => { l.scatter[id] = true; });
+  if (p.has('hide')) l.excluded = list('hide');
+  if (p.has('score')) l.score = p.get('score');
+  if (p.has('pareto')) l.frontier = flag('pareto');
+  if (p.has('labels')) l.labels = flag('labels');
+  if (p.has('grouped')) l.grouped = flag('grouped');
+  if (p.has('sort')) l.sort = p.get('sort') === 'desc' ? 'desc' : 'asc';
+  if (['light', 'dark'].includes(p.get('theme'))) l.theme = p.get('theme');
+  return l;
+}
+function defaultQuery() {
+  return layoutQuery(layoutOf({ ...defaults(), theme: state.theme }));
+}
+function syncUrl() {
+  const q = layoutQuery(layoutOf(state));
+  const url = location.pathname + (q === defaultQuery() ? '' : '?' + q) + location.hash;
+  try { history.replaceState(null, '', url); } catch (e) { /* some browsers block this on file:// pages */ }
+}
+function loadLayouts() {
+  try {
+    const v = JSON.parse(localStorage.getItem(LAYOUTS_KEY) || '[]');
+    return Array.isArray(v) ? v.filter((x) => x && typeof x.name === 'string' && x.layout && typeof x.layout === 'object') : [];
+  } catch (e) { return []; }
+}
+function storeLayouts(list) {
+  try { localStorage.setItem(LAYOUTS_KEY, JSON.stringify(list)); return true; } catch (e) { alert('Could not save the layout: browser storage is blocked or full.'); return false; }
+}
+{
+  const fromLink = layoutFromQuery(location.search);
+  if (fromLink) applyLayout(fromLink);
+}
 state.selected = state.selected.filter((id) => FAMS.has(id));
 if (!SCORE_KEYS.includes(state.score)) state.score = 'intelligence';
-const view = { search: '', showAll: false, older: false, sheet: false, highlights: [], active: CHARTS[0].id };
 const ui = Object.fromEntries(CHARTS.map((c) => [c.id, { hover: null, pin: null, hoverFam: null }]));
-const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ } };
+const save = () => {
+  try { const { selected, ...rest } = state; localStorage.setItem(STORE_KEY, JSON.stringify(rest)); } catch (e) { /* storage full or blocked */ }
+  syncUrl();
+};
 
 let ROWS = [];
 function buildRows() {
@@ -646,6 +719,10 @@ function renderSidebar() {
   const other = q ? [] : OTHER.filter((f) => sel.has(f.id) || (view.showAll && (view.older || !f.older)));
   let html = '';
   html += `<div class="side-heading"><h2>Models<span>${state.selected.length}</span></h2><button data-act="reset-filters" aria-label="Reset filters" title="Reset filters">${ICON.reset}</button><button class="sheet-done" data-act="sheet-close">Done</button></div>`;
+  const layouts = loadLayouts();
+  const active = layouts.find((l) => l.name === view.layout);
+  const edited = active && layoutQuery(layoutOf(state)) !== layoutQuery({ ...layoutOf(defaults()), ...active.layout });
+  html += `<div class="layout-bar"><select class="score-select" data-act="layout" aria-label="Saved layout"><option value="">Default: top ${LISTED.size}</option>${layouts.map((l) => `<option value="${esc(l.name)}" ${l === active ? 'selected' : ''}>${esc(l.name)}${l === active && edited ? ' (edited)' : ''}</option>`).join('')}</select><button data-act="layout-save" title="Save the current models and view as a named layout">Save</button>${active ? '<button data-act="layout-delete" title="Delete this saved layout">Delete</button>' : ''}<button data-act="layout-link" title="Copy a link to the current models and view">Link</button></div>`;
   html += `<label class="search">${ICON.search}<input id="search" type="search" placeholder="Find models" value="${esc(view.search)}" aria-label="Find models" autocomplete="off"><kbd>/</kbd></label>`;
   if (efforts.length) html += `<div class="effort-filter"><h3>Reasoning</h3><div>${efforts.map((m) => `<button data-act="toggle-effort" data-effort="${m.effort}" aria-pressed="${!state.excluded.includes(m.effort)}">${m.effort === 'none' ? 'none' : esc(m.effortLabel.toLowerCase())}</button>`).join('')}</div></div>`;
   const section = (title, items, head = '') => items.length ? `<section><div class="section-head"><h3>${title}</h3>${head}</div>${items.map((f) => modelRow(f, paretoFams)).join('')}</section>` : '';
@@ -656,7 +733,6 @@ function renderSidebar() {
   } else {
     const tiers = ['Small', 'Medium', 'Large'].map((t) => `<button data-act="tier" data-tier="${t}" aria-pressed="${allSelected(tierIds(t))}">${t}</button>`).join('');
     html += section('Frontier', FRONTIER.map((g) => FAMS.get(g.family)), tiers);
-    html += section('Notable', NOTABLE.map((id) => FAMS.get(id)), `<button data-act="notable-all" aria-pressed="${allSelected(NOTABLE)}">All</button>`);
     html += section('Other', other);
     html += `<div class="browse-options"><button aria-expanded="${view.showAll}" data-act="show-all">${view.showAll ? 'Hide other models' : 'Show all models'}</button>${view.showAll ? `<div><button aria-pressed="${view.older}" data-act="older">Older</button></div>` : ''}</div>`;
   }
@@ -688,7 +764,7 @@ function setTheme(t) {
   colorCache.clear();
 }
 function resetFilters() {
-  state.selected = FRONTIER.map((g) => g.family);
+  state.selected = [...LISTED];
   state.excluded = ['none'];
   view.search = ''; view.showAll = false; view.older = false; view.highlights = [];
   Object.values(ui).forEach((u) => { u.pin = null; u.hover = null; });
@@ -723,14 +799,45 @@ function handleAction(el) {
     case 'sheet': view.sheet = true; document.body.style.overflow = 'hidden'; renderSidebar(); return;
     case 'sheet-close': view.sheet = false; document.body.style.overflow = ''; renderSidebar(); return;
     case 'reset-filters': resetFilters(); return;
+    case 'layout-save': saveLayout(); return;
+    case 'layout-delete': deleteLayout(); return;
+    case 'layout-link': copyLink(el); return;
     case 'toggle-fam': state.selected = toggleIn(state.selected, el.dataset.fam); refreshAll(); return;
     case 'toggle-effort': state.excluded = toggleIn(state.excluded, el.dataset.effort); refreshAll(); return;
     case 'tier': { const ids = FRONTIER.filter((g) => g.tier === el.dataset.tier).map((g) => g.family); setGroup(ids); return; }
-    case 'notable-all': setGroup(NOTABLE); return;
     case 'show-all': view.showAll = !view.showAll; renderSidebar(); return;
     case 'older': view.older = !view.older; renderSidebar(); return;
     default:
   }
+}
+function useLayout(name) {
+  const saved = loadLayouts().find((l) => l.name === name);
+  applyLayout(saved ? saved.layout : {});
+  view.layout = saved ? saved.name : null;
+  setTheme(state.theme);
+  buildRows();
+  clearTransient();
+  refreshAll();
+}
+function saveLayout() {
+  const name = (prompt('Name this layout', view.layout || '') || '').trim();
+  if (!name) return;
+  const list = loadLayouts();
+  const i = list.findIndex((l) => l.name === name);
+  if (i >= 0 && name !== view.layout && !confirm(`Replace the saved layout "${name}"?`)) return;
+  const entry = { name, layout: JSON.parse(JSON.stringify(layoutOf(state))) };
+  if (i >= 0) list[i] = entry; else list.push(entry);
+  if (storeLayouts(list)) { view.layout = name; renderSidebar(); }
+}
+function deleteLayout() {
+  if (!view.layout || !confirm(`Delete the saved layout "${view.layout}"?`)) return;
+  if (storeLayouts(loadLayouts().filter((l) => l.name !== view.layout))) { view.layout = null; renderSidebar(); }
+}
+function copyLink(btn) {
+  const url = location.href.split(/[?#]/)[0] + '?' + layoutQuery(layoutOf(state));
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => { if (btn.isConnected) btn.textContent = 'Link'; }, 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('Copy this link', url));
+  else prompt('Copy this link', url);
 }
 function setGroup(ids) {
   state.selected = allSelected(ids) ? state.selected.filter((id) => !ids.includes(id)) : [...new Set([...state.selected, ...ids])];
@@ -747,7 +854,7 @@ let menuEl = null;
 function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; } }
 function openMenu(x, y, fam) {
   closeMenu();
-  const listed = [...FRONTIER.map((g) => g.family), ...NOTABLE];
+  const listed = [...LISTED];
   const labFams = ALL_FAMS.filter((f) => f.lab === fam.lab).map((f) => f.id);
   const hasFam = state.selected.includes(fam.id);
   const set = (ids) => { state.selected = ids; refreshAll(); };
@@ -760,7 +867,7 @@ function openMenu(x, y, fam) {
     [`Hide ${fam.labName}`, () => set(state.selected.filter((id) => !labFams.includes(id)))],
     [`Show only ${fam.labName}`, () => set(labFams)],
     ['Show all listed models', () => set(listed), true],
-    ['Reset model selection', () => set(FRONTIER.map((g) => g.family))],
+    ['Reset model selection', () => set([...LISTED])],
     ['Clear model selection', () => set([])],
   ];
   if (view.highlights.length) items.push(['Clear highlights', () => { view.highlights = []; renderHeader(); redrawAllCharts(); }]);
@@ -818,6 +925,7 @@ function bind() {
   });
   root.addEventListener('change', (e) => {
     if (e.target.dataset.act === 'score') { state.score = e.target.value; buildRows(); refreshAll(); }
+    if (e.target.dataset.act === 'layout') useLayout(e.target.value);
   });
   root.addEventListener('input', (e) => {
     if (e.target.id === 'search') { view.search = e.target.value; renderSidebar(); }

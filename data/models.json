@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-12T11:18:23+00:00",
+ "fetchedAt": "2026-12-12T11:32:07+00:00",
  "source": "https://artificialanalysis.ai/",
  "models": [
   {
@@ -12080,31 +12080,19 @@
  "groups": {
   "frontier": [
    {
-    "family": "gpt-6-3-astra",
-    "tier": "Large"
-   },
-   {
-    "family": "gpt-6-2-astra",
-    "tier": "Large"
-   },
-   {
-    "family": "gpt-6-2-sol",
-    "tier": "Small"
-   },
-   {
     "family": "claude-fable-5-2",
-    "tier": "Large"
-   },
-   {
-    "family": "claude-opus-5-5",
     "tier": "Medium"
    },
    {
-    "family": "claude-sonnet-5-5",
-    "tier": "Small"
+    "family": "gpt-6-3-astra",
+    "tier": "Medium"
    },
    {
     "family": "gemini-4-neon",
+    "tier": "Medium"
+   },
+   {
+    "family": "gpt-6-2-astra",
     "tier": "Medium"
    },
    {
@@ -12112,37 +12100,45 @@
     "tier": "Medium"
    },
    {
+    "family": "claude-opus-5-5",
+    "tier": "Medium"
+   },
+   {
+    "family": "gpt-6-2-sol",
+    "tier": "Small"
+   },
+   {
+    "family": "gpt-6-astra",
+    "tier": "Large"
+   },
+   {
+    "family": "claude-sonnet-5-5",
+    "tier": "Small"
+   },
+   {
+    "family": "gpt-6-1-sol",
+    "tier": "Small"
+   },
+   {
     "family": "gemini-4-hydrogen",
     "tier": "Small"
    },
    {
-    "family": "grok-4-7",
+    "family": "gemini-4-argon",
+    "tier": "Medium"
+   },
+   {
+    "family": "gpt-6-1-terra",
     "tier": "Small"
    },
    {
-    "family": "grok-4-6",
-    "tier": "Small"
+    "family": "claude-fable-5-1",
+    "tier": "Large"
    },
    {
     "family": "muse-wonder-full",
     "tier": "Medium"
-   },
-   {
-    "family": "muse-wonder",
-    "tier": "Medium"
-   },
-   {
-    "family": "muse-ember-1-1",
-    "tier": "Small"
    }
-  ],
-  "notable": [
-   "minimax-m4",
-   "kimi-k3-1-pro",
-   "qwen4-max",
-   "glm-5-4",
-   "step-5",
-   "amazon-ergo"
   ]
  }
 }
